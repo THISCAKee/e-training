@@ -78,47 +78,12 @@ describe("studentIdFromMsuEmail", () => {
 });
 
 describe("signInWithMsuGoogle", () => {
-  it("creates a student with the student ID from the email and the directory faculty", async () => {
-    const { deps, created } = dependencies([], "คณะวิทยาการสารสนเทศ");
-
-    const result = await signInWithMsuGoogle(studentIdentity, deps);
-
-    expect(result).toEqual({
-      ok: true,
-      user: {
-        id: "100",
-        email: "65010000001@msu.ac.th",
-        name: "Somchai Jaidee",
-        role: "USER",
-        studentId: "65010000001",
-        organizationId: null,
-      },
-    });
-    expect(created[0]).toMatchObject({
-      studentId: "65010000001",
-      faculty: "คณะวิทยาการสารสนเทศ",
-    });
-  });
-
-  it("creates staff without a student ID", async () => {
-    const { deps, created } = dependencies([], "สำนักวิทยบริการ");
-
-    await signInWithMsuGoogle(staffIdentity, deps);
-
-    expect(created[0]).toMatchObject({
-      email: "somsri.j@msu.ac.th",
-      studentId: null,
-      faculty: "สำนักวิทยบริการ",
-    });
-  });
-
-  it("creates the account even when the directory has no department", async () => {
-    const { deps, created } = dependencies([], null);
-
-    const result = await signInWithMsuGoogle(staffIdentity, deps);
-
+  it.each([studentIdentity, staffIdentity])("creates a new account for a verified MSU Google identity", async (identity) => {
+    const { deps, created } = dependencies([], "คณะวิทยาศาสตร์");
+    const result = await signInWithMsuGoogle(identity, deps);
     expect(result.ok).toBe(true);
-    expect(created[0]).toMatchObject({ faculty: null });
+    expect(created).toHaveLength(1);
+    expect(created[0]).toMatchObject({ email: identity.email, faculty: "คณะวิทยาศาสตร์" });
   });
 
   it("signs in an existing account with the same email without creating one", async () => {

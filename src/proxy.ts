@@ -1,3 +1,4 @@
+import { REGISTRATION_OPEN } from "@/lib/auth/registration";
 // proxy.ts (Middleware for Next.js)
 
 import { NextResponse } from "next/server";
@@ -6,6 +7,10 @@ import { getToken } from "next-auth/jwt";
 
 export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
+
+  if (!REGISTRATION_OPEN && (pathname === "/register" || pathname === "/register-staff")) {
+    return NextResponse.redirect(new URL("/login?error=RegistrationClosed", request.url));
+  }
 
   // Get token from request
   const token = await getToken({
@@ -39,5 +44,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/admin/:path*", "/login", "/register"],
+  matcher: ["/dashboard/:path*", "/admin/:path*", "/login", "/register", "/register-staff"],
 };

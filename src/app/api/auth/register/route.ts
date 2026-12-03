@@ -1,8 +1,10 @@
+import { REGISTRATION_OPEN } from "@/lib/auth/registration";
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 
 export async function POST(request: Request) {
+  if (!REGISTRATION_OPEN) return new NextResponse("ปิดรับสมัครสมาชิกชั่วคราว", { status: 403 });
   try {
     const body = await request.json();
     const { name, email, password, studentId, faculty, major, program, year } =

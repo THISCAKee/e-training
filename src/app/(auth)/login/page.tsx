@@ -8,9 +8,11 @@ import { ArrowLeft, Eye, EyeOff, LoaderCircle, LockKeyhole, UserRound, CircleAle
 import { FcGoogle } from "react-icons/fc";
 import LoginBrand from "@/components/auth/LoginBrand";
 import styles from "./login.module.css";
+import { REGISTRATION_OPEN } from "@/lib/auth/registration";
 import { getLoginDestination } from "@/lib/auth/login-destination";
 
 const loginErrorMessages: Record<string, string> = {
+  RegistrationClosed: "ปิดรับสมัครสมาชิกชั่วคราว",
   CredentialsSignin: "ชื่อผู้ใช้ อีเมล หรือรหัสผ่านไม่ถูกต้อง",
   MsuAccountOnly: "เข้าสู่ระบบด้วย Google ได้เฉพาะบัญชี @msu.ac.th",
   AdminUseUsername: "ผู้ดูแลระบบต้องเข้าสู่ระบบด้วย Username และรหัสผ่าน",
@@ -159,9 +161,11 @@ function LoginForm() {
                 <span>{isLoading ? "กำลังเข้าสู่ระบบ..." : "เข้าสู่ระบบ"}</span>
                 {isLoading ? <LoaderCircle size={20} className={styles.spinner} aria-hidden="true" /> : null}
               </button>
-              <p className={styles.register}>
-                ยังไม่มีบัญชี? <Link href="/register">สมัครสมาชิก</Link>
-              </p>
+              {REGISTRATION_OPEN ? (
+                <p className={styles.register}>ยังไม่มีบัญชี? <Link href="/register">สมัครสมาชิก</Link></p>
+              ) : (
+                <p className={styles.register}>ปิดรับสมัครสมาชิกชั่วคราว</p>
+              )}
             </form>
             <p className={styles.supportContact}>
               <span>หากมีปัญหาการเข้าใช้งาน ติดต่อผู้ดูแลระบบ</span>
