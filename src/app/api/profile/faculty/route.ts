@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
+import { getFacultyOptions } from "@/lib/faculty-options";
 import { validateProfileChoice } from "@/lib/faculties";
 
 // ผู้ใช้ตั้งคณะ/หน่วยงาน (และชั้นปีถ้าเป็นนิสิต) ได้ครั้งแรกครั้งเดียว หลังจากนั้นให้แอดมินเป็นผู้แก้ไข
@@ -26,6 +27,7 @@ export async function POST(request: Request) {
   const result = validateProfileChoice(
     { faculty: body?.faculty, year: body?.year },
     Boolean(user.studentId),
+    await getFacultyOptions(),
   );
 
   if (!result.ok) return new NextResponse(result.error, { status: 400 });

@@ -54,20 +54,18 @@ export type ProfileChoiceResult =
   | { ok: true; faculty: string; year: number | null }
   | { ok: false; error: string };
 
-// The system list only suggests names; a faculty/unit missing from it can be
-// typed in. Students also give their year of study, the same range the
-// student register form allows.
 export function validateProfileChoice(
   input: { faculty?: unknown; year?: unknown },
   isStudent: boolean,
+  options: readonly string[],
 ): ProfileChoiceResult {
-  const faculty = typeof input.faculty === "string" ? input.faculty.trim() : "";
+  const faculty = typeof input.faculty === "string" ? input.faculty : "";
 
-  if (!/\p{L}/u.test(faculty)) {
-    return { ok: false, error: "กรุณาเลือกหรือพิมพ์คณะ/หน่วยงาน" };
-  }
   if (faculty.length > MAX_FACULTY_LENGTH) {
     return { ok: false, error: "ชื่อคณะ/หน่วยงานยาวเกินไป" };
+  }
+  if (!options.includes(faculty) || (isStudent && !isFacultyOrCollege(faculty))) {
+    return { ok: false, error: "กรุณาเลือกคณะ/หน่วยงานจากรายการ" };
   }
   if (!isStudent) return { ok: true, faculty, year: null };
 

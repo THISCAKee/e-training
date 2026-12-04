@@ -30,7 +30,7 @@ export default function CompleteProfileForm({
   const [error, setError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const isStudent = Boolean(studentId);
-  const isComplete = faculty.trim() !== "" && (!isStudent || year !== null);
+  const isComplete = faculties.includes(faculty) && (!isStudent || year !== null);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -53,7 +53,9 @@ export default function CompleteProfileForm({
 
     // ให้ session ล้างสถานะ needsFaculty ก่อนออกจากหน้านี้
     await update();
-    window.location.assign(destination);
+    window.location.assign(
+      destination === "/" ? "/etraining/" : destination
+    );
   };
 
   return (
@@ -77,7 +79,7 @@ export default function CompleteProfileForm({
 
       <form className="space-y-6" onSubmit={handleSubmit}>
         <div className="space-y-2">
-          <label htmlFor="faculty" className="block text-sm font-medium text-gray-900">
+          <label id="faculty-label" htmlFor="faculty" className="block text-sm font-medium text-gray-900">
             {isStudent ? "คณะ / วิทยาลัย" : "สังกัด / คณะ / หน่วยงาน"}
           </label>
           <FacultyCombobox
@@ -86,7 +88,6 @@ export default function CompleteProfileForm({
             onChange={setFaculty}
             options={faculties}
             grouped={!isStudent}
-            placeholder="ค้นหา หรือพิมพ์ชื่อ"
           />
         </div>
 

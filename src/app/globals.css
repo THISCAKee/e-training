@@ -204,21 +204,6 @@ button {
     animation: stats-bar-grow-vertical 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes combobox-option-in {
-    from {
-        opacity: 0;
-        transform: translateY(-4px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.combobox-option {
-    animation: combobox-option-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 @keyframes profile-card-in {
     from {
         opacity: 0;
