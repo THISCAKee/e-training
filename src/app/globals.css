@@ -113,6 +113,7 @@ button {
     display: -webkit-box;
     overflow: hidden;
     -webkit-box-orient: vertical;
+    line-clamp: 2;
     -webkit-line-clamp: 2;
 }
 
@@ -509,6 +510,11 @@ button {
     border-color: #284256;
 }
 
+.admin-dashboard.dark .border-b:not([class*="dark:border-"]) {
+    border-color: #1c3142;
+}
+
+.admin-dashboard.dark .text-black:not([class*="dark:text-"]),
 .admin-dashboard.dark .text-gray-900:not([class*="dark:text-"]),
 .admin-dashboard.dark .text-gray-800:not([class*="dark:text-"]),
 .admin-dashboard.dark .text-slate-900:not([class*="dark:text-"]),
@@ -531,7 +537,39 @@ button {
     color: #9fb7c5;
 }
 
+.admin-dashboard.dark .text-blue-600:not([class*="dark:text-"]),
+.admin-dashboard.dark .text-blue-700:not([class*="dark:text-"]),
+.admin-dashboard.dark .text-blue-800:not([class*="dark:text-"]),
+.admin-dashboard.dark .text-indigo-600:not([class*="dark:text-"]),
+.admin-dashboard.dark .text-indigo-700:not([class*="dark:text-"]) {
+    color: #fcbf49;
+}
+
+.admin-dashboard.dark .text-red-500:not([class*="dark:text-"]),
+.admin-dashboard.dark .text-red-600:not([class*="dark:text-"]),
+.admin-dashboard.dark .text-red-700:not([class*="dark:text-"]) {
+    color: #fca5a5;
+}
+
+.admin-dashboard.dark .bg-blue-600:not([class*="dark:bg-"]),
+.admin-dashboard.dark .bg-indigo-600:not([class*="dark:bg-"]) {
+    background-color: #f77f00;
+}
+
+.admin-dashboard.dark .hover\:bg-gray-100:hover:not([class*="dark:hover:bg-"]),
+.admin-dashboard.dark .hover\:bg-gray-200:hover:not([class*="dark:hover:bg-"]),
+.admin-dashboard.dark .hover\:bg-slate-100:hover:not([class*="dark:hover:bg-"]) {
+    background-color: #1a3244;
+}
+
+.admin-dashboard.dark .hover\:text-gray-700:hover:not([class*="dark:hover:text-"]),
+.admin-dashboard.dark .hover\:text-blue-800:hover:not([class*="dark:hover:text-"]) {
+    color: #fde68a;
+}
+
+.admin-dashboard.dark .divide-gray-100 > :not(:last-child),
 .admin-dashboard.dark .divide-gray-200 > :not(:last-child),
+.admin-dashboard.dark .divide-slate-100 > :not(:last-child),
 .admin-dashboard.dark .divide-slate-200 > :not(:last-child) {
     border-color: #1c3142;
 }
