@@ -117,6 +117,7 @@ export async function GET() {
           select: {
             userId: true,
             status: true,
+            enrolledAt: true,
           },
         }),
         prisma.user.findMany({
@@ -239,8 +240,23 @@ export async function GET() {
       })),
     };
 
+    const monthFormat = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Bangkok", year: "numeric", month: "2-digit",
+    });
+    const monthlyCounts = new Map<string, number>();
+    for (const { enrolledAt } of enrollmentsForAnalytics) {
+      const parts = monthFormat.formatToParts(enrolledAt);
+      const month = parts.find((part) => part.type === "month")?.value;
+      const year = parts.find((part) => part.type === "year")?.value;
+      if (year && month) {
+        const key = `${year}-${month}`;
+        monthlyCounts.set(key, (monthlyCounts.get(key) ?? 0) + 1);
+      }
+    }
+
     const analytics: AdminStatsResponse["analytics"] = {
       categoryStats,
+      monthlyRegistrations: Array.from(monthlyCounts, ([month, count]) => ({ month, count })).sort((a, b) => a.month.localeCompare(b.month)),
       facultyStats,
       certificateStats: getCertificateStats(enrollmentsForAnalytics),
       courseEnrollmentStats: courseEnrollmentStats.map(({ id, title, _count }) => ({

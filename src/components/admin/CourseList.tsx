@@ -1,7 +1,7 @@
 // src/components/admin/CourseList.tsx (ฉบับสมบูรณ์)
 "use client";
 
-import { useState, useEffect, FormEvent } from "react";
+import { useState, useEffect, useRef, FormEvent } from "react";
 import Link from "next/link";
 import { Search, X, User as UserIcon, Plus } from "lucide-react";
 
@@ -50,10 +50,12 @@ const emptyCourse = {
   skillDataPrivacy: false,
 };
 
-export default function CourseList() {
+export default function CourseList({ initiallyCreating = false }: { initiallyCreating?: boolean }) {
   const [courses, setCourses] = useState<Course[]>([]);
   const [loading, setLoading] = useState(true);
-  const [isFormVisible, setIsFormVisible] = useState(false);
+  const courseDialog = useRef<HTMLDialogElement>(null);
+  const [saveError, setSaveError] = useState(false);
+  const [isFormVisible, setIsFormVisible] = useState(initiallyCreating);
   const [currentCourse, setCurrentCourse] =
     useState<Partial<Course>>(emptyCourse);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -125,12 +127,18 @@ export default function CourseList() {
     fetchCourses(currentPage, debouncedSearch);
   }, [currentPage, debouncedSearch]);
   
+  useEffect(() => {
+    if (isFormVisible && !courseDialog.current?.open) courseDialog.current?.showModal();
+  }, [isFormVisible]);
+
   const handleAddNew = () => {
+    setSaveError(false);
     setCurrentCourse(emptyCourse);
     setIsFormVisible(true);
   };
 
   const handleEdit = (course: Course) => {
+    setSaveError(false);
     setCurrentCourse(course);
     setIsFormVisible(true);
   };
@@ -151,16 +159,22 @@ export default function CourseList() {
       : "/api/admin/courses";
     const method = isEditing ? "PATCH" : "POST";
 
-    await fetch(url, {
-      method,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(currentCourse),
-    });
-
-    setIsSubmitting(false);
-    setIsFormVisible(false);
-    setCurrentCourse(emptyCourse);
-    fetchCourses(currentPage, debouncedSearch); // Refresh list after save
+    setSaveError(false);
+    try {
+      const response = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(currentCourse),
+      });
+      if (!response.ok) throw new Error("Unable to save course");
+      setIsFormVisible(false);
+      setCurrentCourse(emptyCourse);
+      void fetchCourses(currentPage, debouncedSearch);
+    } catch {
+      setSaveError(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const openStudentList = (
@@ -201,16 +215,21 @@ export default function CourseList() {
       </div>
 
       {isFormVisible && (
+        <dialog ref={courseDialog} aria-labelledby="admin-course-dialog-title" onCancel={(event) => {
+          event.preventDefault();
+          if (!isSubmitting) setIsFormVisible(false);
+        }} className="m-auto max-h-[90dvh] w-[min(94vw,52rem)] overflow-y-auto rounded-2xl bg-white text-slate-900 shadow-xl backdrop:bg-slate-950/50">
         <form
           onSubmit={handleSubmit}
-          className="mb-8 p-6 bg-gray-50 border border-gray-200 rounded-xl space-y-5 animate-fade-in-up"
+          className="space-y-5 p-4 sm:p-6"
         >
           <div className="flex justify-between items-center mb-2">
-            <h3 className="text-xl font-bold text-gray-800">
-              {currentCourse.id ? "Edit Course" : "Add New Course"}
+            <h3 id="admin-course-dialog-title" className="text-xl font-bold text-gray-800">
+              {currentCourse.id ? "แก้ไขหลักสูตร" : "สร้างหลักสูตรใหม่"}
             </h3>
             <button
               type="button"
+              disabled={isSubmitting}
               onClick={() => setIsFormVisible(false)}
               className="text-gray-400 hover:text-gray-600"
             >
@@ -357,6 +376,7 @@ export default function CourseList() {
           <div className="flex justify-end space-x-3 pt-4 border-t border-gray-200">
             <button
               type="button"
+              disabled={isSubmitting}
               onClick={() => setIsFormVisible(false)}
               className="bg-white border border-gray-300 text-gray-700 px-5 py-2.5 rounded-lg hover:bg-gray-50 transition font-medium"
             >
@@ -370,8 +390,12 @@ export default function CourseList() {
               {isSubmitting ? "Saving..." : "Save Course"}
             </button>
           </div>
+          {saveError && <p role="alert" className="text-sm text-red-700">บันทึกหลักสูตรไม่สำเร็จ กรุณาลองอีกครั้ง</p>}
         </form>
+        </dialog>
       )}
+
+      <p className="mb-3 text-xs text-slate-500">ตัวกรองตามช่วงเปิดรับสมัครและกำหนดการอบรมยังไม่พร้อมใช้งาน</p>
 
       {/* Table to display courses */}
       <div className="overflow-x-auto rounded-xl border border-gray-200">

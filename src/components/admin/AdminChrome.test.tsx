@@ -16,8 +16,14 @@ describe("admin chrome", () => {
     expect(markup).toContain("logo_etraining.png");
     expect(markup).toContain('alt="MSU AI-Training"');
     expect(markup).toContain('aria-label="กลับหน้าหลัก MSU AI-Training"');
-    expect(markup).toContain("DASDBOARD");
-    expect(markup).toContain("SMARTLEARNING");
+    expect(markup).toContain("DASHBOARD");
+    expect(markup).toContain("MSU Smart Learning");
+  });
+
+  it("keeps the administrator identity available on small screens", () => {
+    const markup = renderToStaticMarkup(<AdminProfile displayName="Admin" isOrgAdmin />);
+    expect(markup).toContain("Organization Admin");
+    expect(markup).not.toContain("hidden min-w-0 text-right sm:block");
   });
 
   it("renders a readable profile identity", () => {

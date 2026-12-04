@@ -54,6 +54,7 @@ export type AdminStatsResponse = {
     };
   };
   analytics: {
+    monthlyRegistrations?: { month: string; count: number }[];
     categoryStats: AdminStatsCategory[];
     facultyStats: AdminStatsGroup[];
     certificateStats: AdminStatsGroup[];

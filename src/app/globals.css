@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
     /* Minimal palette: navy text, white surfaces, bright colors used sparingly. */
@@ -183,7 +184,7 @@ button {
 
 .stats-bar-fill {
     transform-origin: left center;
-    animation: stats-bar-grow 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: stats-bar-grow 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes stats-bar-grow-vertical {
@@ -199,7 +200,7 @@ button {
 
 .stats-bar-fill--vertical {
     transform-origin: center bottom;
-    animation: stats-bar-grow-vertical 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: stats-bar-grow-vertical 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes combobox-option-in {
@@ -266,57 +267,77 @@ button {
 .admin-dashboard .admin-glass-card {
     border-color: var(--line);
     background: #ffffff;
-    box-shadow: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    transition: border-color 180ms ease;
-}
-
-@media (hover: hover) {
-    .admin-dashboard .admin-glass-card:hover {
-        border-color: rgb(0 48 73 / 22%);
-    }
+    box-shadow:
+        0 1px 2px rgb(0 48 73 / 4%),
+        0 8px 24px -16px rgb(0 48 73 / 12%);
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease;
 }
 
 .admin-dashboard .admin-glass-card--soft {
     border-color: var(--line);
     background: var(--surface-muted);
-    box-shadow: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
 }
 
-.admin-dashboard .admin-glass-card--soft:hover {
+.admin-dashboard .admin-kpi-card {
+    border-color: var(--line);
     background: #ffffff;
+    box-shadow:
+        0 1px 2px rgb(0 48 73 / 4%),
+        0 8px 24px -16px rgb(0 48 73 / 12%);
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease;
 }
 
-.admin-dashboard [class~="bg-white"] {
+.admin-dashboard .admin-kpi-card:hover {
+    border-color: #9fb7c5;
+}
+
+.admin-dashboard.dark .admin-glass-card,
+.admin-dashboard.dark .admin-kpi-card {
+    border-color: #1c3142;
+    background: #0d1d29;
+    box-shadow: 0 8px 24px -16px rgb(0 0 0 / 55%);
+}
+
+.admin-dashboard.dark .admin-kpi-card:hover {
+    border-color: #2f5a73;
+}
+
+.admin-dashboard.dark .admin-glass-card--soft {
+    border-color: #1c3142;
+    background: #112331;
+}
+
+.admin-dashboard:not(.dark) [class~="bg-white"] {
     background-color: #ffffff;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
 }
 
-.admin-dashboard [class~="bg-gray-50"],
-.admin-dashboard [class~="bg-slate-50"] {
+.admin-dashboard:not(.dark) [class~="bg-gray-50"],
+.admin-dashboard:not(.dark) [class~="bg-slate-50"] {
     background-color: #f5f8fa;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
 }
 
 .admin-dashboard {
-    --admin-navy: #003049;
+    --admin-navy: #17191e;
     --admin-red: #d62828;
     --admin-orange: #b35900;
-    --admin-yellow: #fcbf49;
-    --admin-canvas: #f6f8fa;
+    --admin-yellow: #ffc40c;
+    --admin-canvas: #f8fafc;
     --admin-surface: #ffffff;
     --admin-soft-surface: #f5f8fa;
     --admin-ink: var(--admin-navy);
-    --admin-muted: #66788a;
+    --admin-muted: #64748b;
     --admin-accent: var(--admin-orange);
     --admin-accent-strong: var(--admin-navy);
     --admin-accent-soft: #eef2f5;
-    --admin-border: #e6ebef;
+    --admin-border: #e5e7eb;
 
     background: var(--admin-canvas);
     color: var(--admin-ink);
@@ -326,7 +347,7 @@ button {
     --color-slate-100: #edf2f4;
     --color-slate-200: var(--admin-border);
     --color-slate-300: #ccd9df;
-    --color-slate-400: #99aab3;
+    --color-slate-400: #64748b;
     --color-slate-500: var(--admin-muted);
     --color-slate-600: #4f6875;
     --color-slate-700: #315260;
@@ -408,7 +429,165 @@ button {
     --color-red-800: #8e1a22;
 }
 
-.admin-content-enter {
-    animation: admin-content-arrive 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.admin-dashboard.dark {
+    --admin-navy: #f1f5f9;
+    --admin-canvas: #08131c;
+    --admin-surface: #0d1d29;
+    --admin-soft-surface: #112331;
+    --admin-ink: #f1f5f9;
+    --admin-muted: #9fb7c5;
+    --admin-border: #1c3142;
+
+    background: var(--admin-canvas);
+    color: var(--admin-ink);
+
+    /* Keep standard Tailwind lightness scale intact so dark:text-white and dark:text-slate-* render accurately. */
+    --color-white: #ffffff;
+    --color-slate-50: #f8fafc;
+    --color-slate-100: #f1f5f9;
+    --color-slate-200: #e2e8f0;
+    --color-slate-300: #cbd5e1;
+    --color-slate-400: #94a3b8;
+    --color-slate-500: #64748b;
+    --color-slate-600: #475569;
+    --color-slate-700: #334155;
+    --color-slate-800: #1e293b;
+    --color-slate-900: #0f172a;
+    --color-gray-50: #f9fafb;
+    --color-gray-100: #f3f4f6;
+    --color-gray-200: #e5e7eb;
+    --color-gray-300: #d1d5db;
+    --color-gray-400: #9ca3af;
+    --color-gray-500: #6b7280;
+    --color-gray-600: #4b5563;
+    --color-gray-700: #374151;
+    --color-gray-800: #1f2937;
+    --color-gray-900: #111827;
+    --color-blue-50: #132635;
+    --color-blue-100: #1a3244;
+    --color-blue-600: #f77f00;
+    --color-blue-700: #d96b00;
+    --color-indigo-50: #132635;
+    --color-indigo-100: #1a3244;
+    --color-indigo-600: #f77f00;
+    --color-indigo-700: #d96b00;
+    --color-emerald-50: rgb(16 185 129 / 15%);
+    --color-emerald-100: rgb(16 185 129 / 20%);
+    --color-emerald-600: #34d399;
+    --color-emerald-700: #6ee7b7;
+    --color-amber-50: rgb(245 158 11 / 15%);
+    --color-amber-100: rgb(245 158 11 / 20%);
+    --color-amber-700: #fcd34d;
+    --color-red-50: rgb(239 68 68 / 15%);
+    --color-red-100: rgb(239 68 68 / 22%);
+    --color-red-700: #fca5a5;
 }
 
+/* Fallback dark-mode adaptation for secondary admin tabs without explicit dark: utilities. */
+.admin-dashboard.dark .bg-white:not([class*="dark:bg-"]) {
+    background-color: #0d1d29;
+}
+
+.admin-dashboard.dark .bg-gray-50:not([class*="dark:bg-"]),
+.admin-dashboard.dark .bg-slate-50:not([class*="dark:bg-"]) {
+    background-color: #112331;
+}
+
+.admin-dashboard.dark .bg-gray-100:not([class*="dark:bg-"]),
+.admin-dashboard.dark .bg-slate-100:not([class*="dark:bg-"]) {
+    background-color: #162b3b;
+}
+
+.admin-dashboard.dark .border-gray-100:not([class*="dark:border-"]),
+.admin-dashboard.dark .border-gray-200:not([class*="dark:border-"]),
+.admin-dashboard.dark .border-slate-200:not([class*="dark:border-"]) {
+    border-color: #1c3142;
+}
+
+.admin-dashboard.dark .border-gray-300:not([class*="dark:border-"]),
+.admin-dashboard.dark .border-slate-300:not([class*="dark:border-"]) {
+    border-color: #284256;
+}
+
+.admin-dashboard.dark .text-gray-900:not([class*="dark:text-"]),
+.admin-dashboard.dark .text-gray-800:not([class*="dark:text-"]),
+.admin-dashboard.dark .text-slate-900:not([class*="dark:text-"]),
+.admin-dashboard.dark .text-slate-800:not([class*="dark:text-"]) {
+    color: #f1f5f9;
+}
+
+.admin-dashboard.dark .text-gray-700:not([class*="dark:text-"]),
+.admin-dashboard.dark .text-slate-700:not([class*="dark:text-"]) {
+    color: #e2e8f0;
+}
+
+.admin-dashboard.dark .text-gray-600:not([class*="dark:text-"]),
+.admin-dashboard.dark .text-slate-600:not([class*="dark:text-"]) {
+    color: #cbd5e1;
+}
+
+.admin-dashboard.dark .text-gray-500:not([class*="dark:text-"]),
+.admin-dashboard.dark .text-slate-500:not([class*="dark:text-"]) {
+    color: #9fb7c5;
+}
+
+.admin-dashboard.dark .divide-gray-200 > :not(:last-child),
+.admin-dashboard.dark .divide-slate-200 > :not(:last-child) {
+    border-color: #1c3142;
+}
+
+.admin-dashboard.dark input:not([class*="dark:bg-"]),
+.admin-dashboard.dark select:not([class*="dark:bg-"]),
+.admin-dashboard.dark textarea:not([class*="dark:bg-"]) {
+    background-color: #112331;
+    border-color: #1c3142;
+    color: #f1f5f9;
+}
+
+.admin-content-enter {
+    animation: admin-content-arrive 280ms var(--admin-motion-ease) both;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-dashboard *, .admin-dashboard *::before, .admin-dashboard *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+.admin-dashboard {
+    --admin-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (width < 64rem) {
+    .admin-drawer,
+    .admin-drawer-backdrop {
+        visibility: hidden;
+        transition: translate 280ms var(--admin-motion-ease),
+            opacity 220ms ease, visibility 0s linear 280ms;
+    }
+
+    .admin-drawer { translate: -100% 0; }
+    .admin-drawer-backdrop { opacity: 0; }
+
+    .admin-drawer[data-open="true"],
+    .admin-drawer-backdrop[data-open="true"] {
+        translate: 0;
+        opacity: 1;
+        visibility: visible;
+        transition-delay: 0s;
+    }
+}
+
+.admin-dashboard .stats-bar-fill {
+    animation-timing-function: var(--admin-motion-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-dashboard *, .admin-dashboard *::before, .admin-dashboard *::after {
+        animation-delay: 0s !important;
+        transition-delay: 0s !important;
+    }
+}
+
+.admin-dashboard .admin-chart-tooltip {
+    animation: admin-content-arrive 160ms var(--admin-motion-ease) both;
+}
