@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import GeneratedAvatar from "./GeneratedAvatar";
 import styles from "./Header.module.css";
+import { getSignOutCallbackUrl } from "@/lib/auth/login-destination";
 
 const navigation = [
   { href: "/courses", label: "หลักสูตรทั้งหมด", icon: LibraryBig },
@@ -211,7 +212,7 @@ export default function Header() {
                         className={`${styles.dropdownLink} ${styles.signOut}`}
                         onClick={() => {
                           setPanel(null);
-                          void signOut({ callbackUrl: "/" });
+                          void signOut({ callbackUrl: getSignOutCallbackUrl() });
                         }}
                       >
                         <span className={styles.menuIcon}>
@@ -340,7 +341,7 @@ export default function Header() {
                   className={styles.drawerSignOut}
                   onClick={() => {
                     setPanel(null);
-                    void signOut({ callbackUrl: "/" });
+                    void signOut({ callbackUrl: getSignOutCallbackUrl() });
                   }}
                 >
                   <LogOut size={17} aria-hidden="true" />

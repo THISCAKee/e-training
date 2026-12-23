@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { signOut, useSession } from "next-auth/react";
+import { getSignOutCallbackUrl } from "@/lib/auth/login-destination";
 import { useRouter } from "next/navigation";
 import {
   Award,
@@ -479,7 +480,9 @@ export default function AdminDashboardPage() {
                       </div>
                       <button
                         type="button"
-                        onClick={() => void signOut({ callbackUrl: "/" })}
+                        onClick={() =>
+                          void signOut({ callbackUrl: getSignOutCallbackUrl() })
+                        }
                         className="mt-1 flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm font-medium text-[#d62828] transition hover:bg-[#fff1f0] dark:text-red-400 dark:hover:bg-red-500/15 sm:mt-0"
                       >
                         <LogOut size={15} aria-hidden="true" />

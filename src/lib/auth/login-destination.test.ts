@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { getLoginDestination } from "./login-destination";
+import {
+  getLoginDestination,
+  getSignOutCallbackUrl,
+} from "./login-destination";
 
 describe("getLoginDestination", () => {
   it("sends ADMIN to /admin", () => {
@@ -28,5 +31,20 @@ describe("getLoginDestination", () => {
     expect(getLoginDestination("USER", "/courses/1", true)).toBe(
       "/complete-profile?callbackUrl=%2Fcourses%2F1",
     );
+  });
+});
+
+describe("getSignOutCallbackUrl", () => {
+  it("returns /etraining/ when deployed under /etraining", () => {
+    expect(getSignOutCallbackUrl("/etraining/admin", "")).toBe("/etraining/");
+    expect(getSignOutCallbackUrl("/etraining", "")).toBe("/etraining/");
+  });
+
+  it("uses NEXT_PUBLIC_BASE_PATH when configured", () => {
+    expect(getSignOutCallbackUrl("/admin", "/etraining")).toBe("/etraining/");
+  });
+
+  it("defaults to / on root deployment", () => {
+    expect(getSignOutCallbackUrl("/courses", "")).toBe("/");
   });
 });

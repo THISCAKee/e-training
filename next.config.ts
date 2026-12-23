@@ -5,8 +5,9 @@ const nextConfig: NextConfig = {
     agentUpgrade: "security",
   },
   turbopack: {},
-  
+
   images: {
+    unoptimized: true,
     remotePatterns: [
       { protocol: "https", hostname: "placehold.co", port: "" },
       // ถ้าใช้โดเมนอื่น ๆ ใส่เพิ่มได้
