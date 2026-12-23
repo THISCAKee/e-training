@@ -40,9 +40,40 @@ export async function proxy(request: NextRequest) {
     }
   }
 
+  // กฎข้อที่ 4: ผู้ใช้ที่ยังไม่ได้ระบุคณะ/หน่วยงาน (needsFaculty) ต้องเลือกก่อนใช้งานหน้าเรียน
+  if (
+    isLoggedIn &&
+    token?.needsFaculty &&
+    userRole !== "ADMIN" &&
+    pathname !== "/complete-profile" &&
+    pathname !== "/login"
+  ) {
+    const completeProfileUrl = request.nextUrl.clone();
+    completeProfileUrl.pathname = "/complete-profile";
+    completeProfileUrl.search = `?callbackUrl=${encodeURIComponent(
+      `${pathname}${request.nextUrl.search}`,
+    )}`;
+    return NextResponse.redirect(completeProfileUrl);
+  }
+
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/admin/:path*", "/login", "/register", "/register-staff"],
+  matcher: [
+    "/",
+    "/courses/:path*",
+    "/category/:path*",
+    "/podcasts/:path*",
+    "/library-talk/:path*",
+    "/quiz/:path*",
+    "/results/:path*",
+    "/certificate/:path*",
+    "/stats/:path*",
+    "/dashboard/:path*",
+    "/admin/:path*",
+    "/login",
+    "/register",
+    "/register-staff",
+  ],
 };
