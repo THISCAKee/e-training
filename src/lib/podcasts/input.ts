@@ -1,3 +1,6 @@
+export const PODCAST_CHANNELS = ["PODCAST", "LIBRARY_TALK"] as const;
+export type PodcastChannel = (typeof PODCAST_CHANNELS)[number];
+
 export function youtubeVideoId(value: string): string | null {
   try {
     const url = new URL(value);
@@ -23,9 +26,16 @@ export function parsePodcastInput(value: unknown) {
   if (typeof data.description !== "string" || data.description.length > 10000) throw new Error("รายละเอียดต้องไม่เกิน 10,000 ตัวอักษร");
   if (data.category != null && (typeof data.category !== "string" || data.category.trim().length > 100)) throw new Error("ชื่อหมวดหมู่ต้องไม่เกิน 100 ตัวอักษร");
   const category = typeof data.category === "string" && data.category.trim() ? data.category.trim().replace(/\s+/g, " ") : null;
+  let channel: PodcastChannel = "PODCAST";
+  if (data.channel !== undefined) {
+    if (typeof data.channel !== "string" || !PODCAST_CHANNELS.includes(data.channel as PodcastChannel)) {
+      throw new Error("กรุณาเลือกช่องทางแสดงผลที่ถูกต้อง");
+    }
+    channel = data.channel as PodcastChannel;
+  }
   const videoId = typeof data.youtubeUrl === "string" ? youtubeVideoId(data.youtubeUrl) : null;
   if (!videoId) throw new Error("กรุณากรอกลิงก์วิดีโอ YouTube ที่ถูกต้อง");
   if (typeof data.order !== "number" || !Number.isInteger(data.order) || data.order < 0 || data.order > 2147483647) throw new Error("ลำดับต้องเป็นจำนวนเต็มตั้งแต่ 0 ถึง 2147483647");
   if (typeof data.isPublished !== "boolean") throw new Error("สถานะเผยแพร่ไม่ถูกต้อง");
-  return { title: data.title.trim(), description: data.description.trim(), youtubeVideoId: videoId, category, order: data.order, isPublished: data.isPublished };
+  return { title: data.title.trim(), description: data.description.trim(), youtubeVideoId: videoId, category, channel, order: data.order, isPublished: data.isPublished };
 }

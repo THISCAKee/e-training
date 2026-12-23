@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default async function PodcastsPage() {
   const records = await prisma.podcast.findMany({
-    where: { isPublished: true },
+    where: { isPublished: true, channel: "PODCAST" },
     orderBy: [{ order: "asc" }, { id: "desc" }],
     select: { id: true, title: true, description: true, youtubeVideoId: true, category: true },
   });

@@ -8,7 +8,7 @@ it("requests only published episodes in display order and adapts database IDs fo
   findMany.mockResolvedValue([{ id: 7, title: "ตอนเผยแพร่", description: "รายละเอียด", youtubeVideoId: "abcdefghijk", category: "AI" }]);
   const html = renderToStaticMarkup(await PodcastsPage());
   expect(findMany).toHaveBeenCalledWith({
-    where: { isPublished: true },
+    where: { isPublished: true, channel: "PODCAST" },
     orderBy: [{ order: "asc" }, { id: "desc" }],
     select: { id: true, title: true, description: true, youtubeVideoId: true, category: true },
   });

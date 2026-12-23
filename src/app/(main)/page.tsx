@@ -63,9 +63,9 @@ async function getHomePageData(): Promise<HomePageData> {
       prisma.userCourseEnrollment.count({
         where: { status: "COMPLETED" },
       }),
-      prisma.podcast.count({ where: { isPublished: true } }),
+      prisma.podcast.count({ where: { isPublished: true, channel: "PODCAST" } }),
       prisma.podcast.findMany({
-        where: { isPublished: true },
+        where: { isPublished: true, channel: "PODCAST" },
         orderBy: [{ order: "asc" }, { id: "desc" }],
         take: 3,
         select: {

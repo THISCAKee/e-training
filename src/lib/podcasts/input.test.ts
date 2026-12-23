@@ -18,7 +18,12 @@ describe("podcast inputs", () => {
     expect(youtubeVideoId(url)).toBe(expected);
   });
   it("trims fields and retains an unpublished episode", () => {
-    expect(parsePodcastInput(valid)).toEqual({ title: "ตอนแรก", description: "รายละเอียด", youtubeVideoId: id, category: null, order: 0, isPublished: false });
+    expect(parsePodcastInput(valid)).toEqual({ title: "ตอนแรก", description: "รายละเอียด", youtubeVideoId: id, category: null, channel: "PODCAST", order: 0, isPublished: false });
+  });
+  it("accepts PODCAST or LIBRARY_TALK channel and rejects unknown channels", () => {
+    expect(parsePodcastInput({ ...valid, channel: "LIBRARY_TALK" }).channel).toBe("LIBRARY_TALK");
+    expect(parsePodcastInput({ ...valid, channel: "PODCAST" }).channel).toBe("PODCAST");
+    expect(() => parsePodcastInput({ ...valid, channel: "OTHER" })).toThrow();
   });
   it("normalizes an optional category and treats blank as uncategorized", () => {
     expect(parsePodcastInput({ ...valid, category: "  AI   กับการเรียนรู้ " }).category).toBe("AI กับการเรียนรู้");
