@@ -61,10 +61,12 @@ export default function FeaturedCoursesSection({
           <div>
             <h2
               id="featured-courses-heading"
-              className="text-2xl font-semibold tracking-[-0.02em] text-[#1d1d1f] sm:text-3xl"
+              className="text-lg font-semibold tracking-[-0.015em] text-[#1d1d1f] sm:text-xl"
             >
-              คอร์ส AI-Training.{" "}
-              <span className="text-[#6e6e73]">หลักสูตรแนะนำและมาใหม่</span>
+              คอร์ส AI-Training{" "}
+              <span className="font-normal text-[#6e6e73]">
+                · หลักสูตรแนะนำและมาใหม่
+              </span>
             </h2>
           </div>
 

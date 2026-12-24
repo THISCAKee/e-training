@@ -49,10 +49,12 @@ export default function MediaShowcase({
           <div>
             <h2
               id="media-showcase-heading"
-              className="text-2xl font-semibold tracking-[-0.02em] text-[#1d1d1f] sm:text-3xl"
+              className="text-lg font-semibold tracking-[-0.015em] text-[#1d1d1f] sm:text-xl"
             >
-              MSU Library Talk &amp; Void Podcast.{" "}
-              <span className="text-[#6e6e73]">รับชมตอนล่าสุด</span>
+              MSU Library Talk &amp; Void Podcast{" "}
+              <span className="font-normal text-[#6e6e73]">
+                · รับชมตอนล่าสุด
+              </span>
             </h2>
           </div>
 

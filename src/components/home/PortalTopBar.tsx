@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   ChevronLeft,
@@ -12,6 +13,7 @@ import {
   MonitorPlay,
   PlaySquare,
   Sparkles,
+  type LucideIcon,
 } from "lucide-react";
 import type { HeroSlideItem } from "@/components/HeroCarousel";
 
@@ -19,8 +21,48 @@ type PortalTopBarProps = {
   slides?: HeroSlideItem[];
 };
 
+type DockItem = {
+  key: string;
+  label: string;
+  href: string;
+  icon: LucideIcon;
+  external?: boolean;
+  anchor?: boolean;
+};
+
+const DOCK_ITEMS: DockItem[] = [
+  {
+    key: "ai-training",
+    label: "AI-Training",
+    href: "#featured-courses",
+    icon: GraduationCap,
+    anchor: true,
+  },
+  {
+    key: "library-talk",
+    label: "MSU Library Talk",
+    href: "/library-talk",
+    icon: Mic,
+  },
+  {
+    key: "void-podcast",
+    label: "Void Podcast",
+    href: "/podcasts",
+    icon: PlaySquare,
+  },
+  {
+    key: "e-learning",
+    label: "E-Learning",
+    href: "http://202.28.34.38/elearning/",
+    icon: MonitorPlay,
+    external: true,
+  },
+];
+
 export default function PortalTopBar({ slides = [] }: PortalTopBarProps) {
   const [slideIndex, setSlideIndex] = useState(0);
+  const [hoveredKey, setHoveredKey] = useState<string | null>(null);
+  const prefersReducedMotion = useReducedMotion();
   const safeIndex = slideIndex < slides.length ? slideIndex : 0;
   const activeSlide = slides[safeIndex] ?? null;
 
@@ -37,49 +79,102 @@ export default function PortalTopBar({ slides = [] }: PortalTopBarProps) {
         <h1 className="mt-5 text-4xl font-bold leading-[1.1] tracking-[-0.035em] text-[#1d1d1f] sm:text-6xl">
           <span>MSU </span>
           <span className="bg-gradient-to-r from-[#003049] via-[#0066cc] to-[#d97706] bg-clip-text text-transparent">
-            Smartlearning
+            SMARTLEARNING
           </span>
         </h1>
 
-        <p className="mt-4 max-w-2xl text-base font-medium leading-relaxed tracking-[-0.01em] text-[#6e6e73] sm:text-xl">
-          ยกระดับการเรียนรู้ยุคดิจิทัล ครบทั้งคอร์ส AI-Training, เสวนา และพอดแคสต์ในที่เดียว
+        <p className="mt-4 max-w-2xl text-base font-medium leading-relaxed tracking-[-0.02em] text-[#6e6e73] sm:text-xl">
+          ยกระดับการเรียนรู้ยุคดิจิทัล ครบทั้งคอร์ส AI-Training เสวนา และพอดแคสต์ในที่เดียว
         </p>
 
-        {/* Sleek Glassy Quick-Jump Capsule Dock */}
+        {/* Sleek Glassy Quick-Jump Capsule Dock with Spring Hover Pill */}
         <nav
           aria-label="ทางลัดช่องทางการเรียนรู้"
-          className="mt-7 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-white/90 bg-white/70 p-1.5 shadow-[0_6px_24px_rgba(0,0,0,0.06)] backdrop-blur-xl"
+          onMouseLeave={() => setHoveredKey(null)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+              setHoveredKey(null);
+            }
+          }}
+          className="mt-7 inline-flex flex-wrap items-center justify-center gap-1 rounded-full border border-white/90 bg-white/75 p-1.5 shadow-[0_6px_24px_rgba(0,0,0,0.06)] backdrop-blur-xl"
         >
-          <a
-            href="#featured-courses"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#1d1d1f] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-black sm:text-sm"
-          >
-            <GraduationCap size={15} aria-hidden="true" />
-            <span>AI-Training</span>
-          </a>
-          <Link
-            href="/library-talk"
-            className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium text-[#1d1d1f] transition-colors hover:bg-white sm:text-sm"
-          >
-            <Mic size={14} className="text-[#6e6e73]" aria-hidden="true" />
-            <span>MSU Library Talk</span>
-          </Link>
-          <Link
-            href="/podcasts"
-            className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium text-[#1d1d1f] transition-colors hover:bg-white sm:text-sm"
-          >
-            <PlaySquare size={14} className="text-[#6e6e73]" aria-hidden="true" />
-            <span>Void Podcast</span>
-          </Link>
-          <a
-            href="http://202.28.34.38/elearning/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium text-[#1d1d1f] transition-colors hover:bg-white sm:text-sm"
-          >
-            <MonitorPlay size={14} className="text-[#6e6e73]" aria-hidden="true" />
-            <span>E-Learning</span>
-          </a>
+          {DOCK_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const isHovered = hoveredKey === item.key;
+            const itemClass = `relative inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium transition-colors duration-200 sm:text-sm ${isHovered ? "text-white" : "text-[#1d1d1f]"
+              }`;
+
+            const content = (
+              <>
+                <AnimatePresence>
+                  {isHovered && (
+                    <motion.span
+                      layoutId="portal-dock-active-pill"
+                      aria-hidden="true"
+                      initial={{ opacity: 0, scale: 0.94 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.94 }}
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0.01 }
+                          : { type: "spring", stiffness: 420, damping: 32 }
+                      }
+                      className="absolute inset-0 -z-0 rounded-full bg-[#1d1d1f] shadow-sm"
+                    />
+                  )}
+                </AnimatePresence>
+                <Icon
+                  size={15}
+                  aria-hidden="true"
+                  className={`relative z-10 transition-colors duration-200 ${isHovered ? "text-amber-300" : "text-[#6e6e73]"
+                    }`}
+                />
+                <span className="relative z-10">{item.label}</span>
+              </>
+            );
+
+            if (item.external) {
+              return (
+                <a
+                  key={item.key}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onMouseEnter={() => setHoveredKey(item.key)}
+                  onFocus={() => setHoveredKey(item.key)}
+                  className={itemClass}
+                >
+                  {content}
+                </a>
+              );
+            }
+
+            if (item.anchor) {
+              return (
+                <a
+                  key={item.key}
+                  href={item.href}
+                  onMouseEnter={() => setHoveredKey(item.key)}
+                  onFocus={() => setHoveredKey(item.key)}
+                  className={itemClass}
+                >
+                  {content}
+                </a>
+              );
+            }
+
+            return (
+              <Link
+                key={item.key}
+                href={item.href}
+                onMouseEnter={() => setHoveredKey(item.key)}
+                onFocus={() => setHoveredKey(item.key)}
+                className={itemClass}
+              >
+                {content}
+              </Link>
+            );
+          })}
         </nav>
       </div>
 

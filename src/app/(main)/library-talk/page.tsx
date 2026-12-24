@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Headphones, Mic } from "lucide-react";
+import { ArrowLeft, Mic, PlaySquare } from "lucide-react";
 import PodcastLibrary from "@/components/PodcastLibrary";
 import prisma from "@/lib/prisma";
 import { getYouTubeStats } from "@/lib/podcasts/youtube-stats";
@@ -36,53 +36,63 @@ export default async function LibraryTalkPage() {
   }));
 
   return (
-    <div className="min-h-screen bg-white">
-      <div className="mx-auto max-w-7xl px-6 py-10 sm:py-14">
-        <Link
-          href="/"
-          className="mb-10 inline-flex items-center gap-2 rounded text-sm text-gray-500 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f77f00]"
-        >
-          <ArrowLeft size={16} aria-hidden="true" /> กลับหน้าหลัก
-        </Link>
+    <div className="min-h-screen bg-[#f5f5f7] text-[#1d1d1f]">
+      {/* Subtle Top Gradient Wash */}
+      <div className="relative overflow-hidden bg-gradient-to-b from-[#e9eff6] via-[#f3f4f7] to-[#f5f5f7]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-sky-300/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-4 right-1/5 h-72 w-72 rounded-full bg-amber-300/20 blur-3xl"
+        />
 
-        <header className="mb-10 max-w-2xl">
-          <p className="mb-4 text-xs font-semibold tracking-[0.24em] text-accent-text">
-            MSU LIBRARY TALK
-          </p>
-          <h1 className="mb-3 text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">
-            MSU Library Talk
-          </h1>
-          <p className="text-base leading-relaxed text-gray-500">
-            เวทีเสวนา แลกเปลี่ยนมุมมอง และองค์ความรู้จากสำนักวิทยบริการ
-            มหาวิทยาลัยมหาสารคาม
-          </p>
-        </header>
+        <div className="relative mx-auto max-w-7xl px-6 pt-6 pb-5 sm:pt-8 sm:pb-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-xs font-medium text-[#1d1d1f] shadow-[0_2px_8px_rgba(0,0,0,0.05)] backdrop-blur-md transition-colors hover:bg-white sm:text-sm"
+            >
+              <ArrowLeft size={15} aria-hidden="true" />
+              <span>กลับหน้าหลัก</span>
+            </Link>
 
-        {episodes.length > 0 ? (
-          <PodcastLibrary episodes={episodes} />
-        ) : (
-          <div className="rounded-[24px] border border-slate-200/80 bg-slate-50 p-10 text-center sm:p-14">
-            <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
-              <Mic size={22} aria-hidden="true" />
-            </span>
-            <h2 className="mt-4 text-xl font-semibold text-slate-900">
-              ยังไม่มีวิดีโอ MSU Library Talk ในขณะนี้
-            </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600">
-              เนื้อหาและรายการเสวนาย้อนหลังจะพร้อมให้รับชมเร็ว ๆ นี้
-              ระหว่างนี้สามารถรับฟัง Podcast อื่น ๆ ได้เลย
-            </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            {/* Channel Switcher Pill */}
+            <nav
+              aria-label="สลับช่องทางวิดีโอ"
+              className="inline-flex items-center gap-1 rounded-full bg-[#e8e8ed]/90 p-1 backdrop-blur-md"
+            >
               <Link
                 href="/podcasts"
-                className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+                className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium text-[#6e6e73] transition-colors hover:text-[#1d1d1f] sm:text-sm"
               >
-                <Headphones size={16} aria-hidden="true" />
-                <span>ไปที่หน้า Podcast</span>
+                <PlaySquare size={14} aria-hidden="true" />
+                <span>Void Podcast</span>
               </Link>
-            </div>
+              <span
+                aria-current="page"
+                className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#1d1d1f] shadow-xs sm:text-sm"
+              >
+                <Mic size={14} aria-hidden="true" />
+                <span>MSU Library Talk</span>
+              </span>
+            </nav>
           </div>
-        )}
+
+          <header className="mt-5 max-w-2xl">
+            <h1 className="text-xl font-semibold tracking-[-0.02em] text-[#1d1d1f] sm:text-2xl">
+              MSU Library Talk
+            </h1>
+            <p className="mt-1 text-sm text-[#6e6e73]">
+              เปิดมุมมอง เติมความรู้ จุดประกายแรงบันดาลใจ
+            </p>
+          </header>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-7xl px-6 pb-20 pt-2">
+        <PodcastLibrary episodes={episodes} channelName="MSU Library Talk" />
       </div>
     </div>
   );

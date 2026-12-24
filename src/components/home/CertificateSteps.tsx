@@ -35,10 +35,12 @@ export default function CertificateSteps() {
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <h2
             id="certificate-steps-heading"
-            className="text-2xl font-semibold tracking-[-0.02em] text-[#1d1d1f] sm:text-3xl"
+            className="text-lg font-semibold tracking-[-0.015em] text-[#1d1d1f] sm:text-xl"
           >
-            ขั้นตอนการใช้งาน.{" "}
-            <span className="text-[#6e6e73]">เริ่มต้นง่ายใน 3 ขั้นตอน</span>
+            ขั้นตอนการใช้งาน{" "}
+            <span className="font-normal text-[#6e6e73]">
+              · เริ่มต้นง่ายใน 3 ขั้นตอน
+            </span>
           </h2>
 
           <div className="flex flex-wrap items-center gap-3">

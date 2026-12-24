@@ -181,7 +181,7 @@ describe("Homepage redesigned sections", () => {
       />
     );
 
-    expect(html).toContain("Smartlearning");
+    expect(html).toMatch(/smartlearning/i);
     expect(html).toContain("ประกาศเปิดคอร์ส AI รุ่นใหม่");
     expect(html).not.toContain('role="search"');
   });

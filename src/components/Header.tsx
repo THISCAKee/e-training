@@ -25,8 +25,8 @@ import { getSignOutCallbackUrl } from "@/lib/auth/login-destination";
 
 const navigation = [
   { href: "/courses", label: "หลักสูตรทั้งหมด", icon: LibraryBig },
-  { href: "/podcasts", label: "Podcast", icon: Podcast },
   { href: "/library-talk", label: "MSU Library Talk", icon: Mic },
+  { href: "/podcasts", label: "Void Podcast", icon: Podcast },
   { href: "/stats", label: "ข้อมูลและสถิติ", icon: ChartColumn },
 ];
 
