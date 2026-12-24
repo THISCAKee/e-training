@@ -9,7 +9,10 @@ import { FcGoogle } from "react-icons/fc";
 import LoginBrand from "@/components/auth/LoginBrand";
 import styles from "./login.module.css";
 import { REGISTRATION_OPEN } from "@/lib/auth/registration";
-import { getLoginDestination } from "@/lib/auth/login-destination";
+import {
+  getLoginDestination,
+  withAppBasePath,
+} from "@/lib/auth/login-destination";
 
 const loginErrorMessages: Record<string, string> = {
   RegistrationClosed: "ปิดรับสมัครสมาชิกชั่วคราว",
@@ -73,7 +76,7 @@ function LoginForm() {
         newSession?.user?.role,
         callbackUrl,
       );
-      window.location.assign(destination);
+      window.location.assign(withAppBasePath(destination));
     }
   };
 
@@ -81,7 +84,9 @@ function LoginForm() {
     setIsLoading(true);
     // กลับมาที่ /login เพื่อให้ useEffect พาไปหน้าตาม role เหมือนการเข้าสู่ระบบด้วยรหัสผ่าน
     signIn("google", {
-      callbackUrl: `/login?callbackUrl=${encodeURIComponent(callbackUrl)}`,
+      callbackUrl: withAppBasePath(
+        `/login?callbackUrl=${encodeURIComponent(callbackUrl)}`,
+      ),
     });
   };
 

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   getLoginDestination,
   getSignOutCallbackUrl,
+  withAppBasePath,
 } from "./login-destination";
 
 describe("getLoginDestination", () => {
@@ -21,7 +22,10 @@ describe("getLoginDestination", () => {
     "https://evil.example",
     "//evil.example",
     "/login",
+    "/login/",
     "/login?next=/admin",
+    "/login/?callbackUrl=%2F",
+    "/etraining/login/?callbackUrl=%2F",
     "courses",
   ])("rejects unsafe callback %s", (callbackUrl) => {
     expect(getLoginDestination("USER", callbackUrl)).toBe("/");
@@ -46,5 +50,16 @@ describe("getSignOutCallbackUrl", () => {
 
   it("defaults to / on root deployment", () => {
     expect(getSignOutCallbackUrl("/courses", "")).toBe("/");
+  });
+});
+
+describe("withAppBasePath", () => {
+  it("prepends /etraining for relative destinations under /etraining", () => {
+    expect(withAppBasePath("/dashboard", "/etraining/complete-profile", "")).toBe(
+      "/etraining/dashboard",
+    );
+    expect(withAppBasePath("/etraining/courses", "/etraining/complete-profile", "")).toBe(
+      "/etraining/courses",
+    );
   });
 });

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useSession } from "next-auth/react";
 import { ArrowRight, GraduationCap, Loader2, UserRound } from "lucide-react";
 import { MAX_STUDENT_YEAR, MIN_STUDENT_YEAR } from "@/lib/faculties";
+import { withAppBasePath } from "@/lib/auth/login-destination";
 import FacultyCombobox from "./FacultyCombobox";
 
 interface CompleteProfileFormProps {
@@ -53,9 +54,7 @@ export default function CompleteProfileForm({
 
     // ให้ session ล้างสถานะ needsFaculty ก่อนออกจากหน้านี้
     await update();
-    window.location.assign(
-      destination === "/" ? "/etraining/" : destination
-    );
+    window.location.assign(withAppBasePath(destination));
   };
 
   return (
