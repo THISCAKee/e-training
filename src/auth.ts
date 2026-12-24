@@ -170,8 +170,8 @@ export const authOptions: NextAuthOptions = {
         user = toAuthorizedUser(msuUser);
         // บัญชีที่จับคู่ด้วยรหัสนิสิตอาจใช้อีเมลอื่น ให้ session ใช้อีเมลของบัญชีในระบบ
         token.email = msuUser.email;
-        // ผู้ใช้ Google ที่ยังไม่มีคณะต้องเลือกคณะ/หน่วยงานก่อนใช้งาน
-        token.needsFaculty = !msuUser.faculty;
+        // ผู้ใช้ Google (ยกเว้น ADMIN) ที่ยังไม่มีคณะต้องเลือกคณะ/หน่วยงานก่อนใช้งาน
+        token.needsFaculty = msuUser.role !== "ADMIN" && !msuUser.faculty;
       }
       // หน้าเลือกคณะเรียก update() หลังบันทึก จึงอ่านค่าจากฐานข้อมูลอีกครั้ง
       if (trigger === "update" && token.needsFaculty) {

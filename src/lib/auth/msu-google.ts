@@ -84,10 +84,6 @@ export async function signInWithMsuGoogle(
 
   const existing = await findMsuAccount(email, dependencies);
 
-  if (existing?.role === "ADMIN") {
-    return { ok: false, error: "AdminUseUsername" };
-  }
-
   const studentId = studentIdFromMsuEmail(email);
 
   if (!existing) {

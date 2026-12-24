@@ -156,9 +156,9 @@ describe("signInWithMsuGoogle", () => {
     expect(updated).toHaveLength(0);
   });
 
-  it("rejects an ADMIN account so admins keep signing in by username", async () => {
+  it("allows an ADMIN account with an @msu.ac.th address to sign in via Google", async () => {
     const { deps } = dependencies([
-      msuUser({ email: "admin@msu.ac.th", role: "ADMIN" }),
+      msuUser({ id: 9, email: "admin@msu.ac.th", role: "ADMIN" }),
     ]);
 
     const result = await signInWithMsuGoogle(
@@ -166,7 +166,14 @@ describe("signInWithMsuGoogle", () => {
       deps,
     );
 
-    expect(result).toEqual({ ok: false, error: "AdminUseUsername" });
+    expect(result).toEqual({
+      ok: true,
+      user: expect.objectContaining({
+        id: "9",
+        email: "admin@msu.ac.th",
+        role: "ADMIN",
+      }),
+    });
   });
 
   it.each<[string, GoogleIdentity]>([
