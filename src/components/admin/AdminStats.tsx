@@ -680,10 +680,10 @@ function VideoViewsAnalytics({
         <table className="w-full border-collapse text-left" aria-label={tableAriaLabel}>
           <thead>
             <tr className="border-b border-[#e6ebef] bg-[#f6f8fa] text-[11px] font-semibold uppercase tracking-wider text-[#6c8ea2] dark:border-[#1c3142] dark:bg-[#112331] dark:text-[#9fb7c5]">
-              <th scope="col" className="w-14 px-4 py-3">อันดับ</th>
-              <th scope="col" className="px-4 py-3">{nameColumnLabel}</th>
-              <th scope="col" className="hidden px-4 py-3 sm:table-cell">สถานะ</th>
-              <th scope="col" className="px-4 py-3 text-right">ยอดวิว</th>
+              <th scope="col" className="w-12 whitespace-nowrap px-3 py-3 sm:px-4">อันดับ</th>
+              <th scope="col" className="w-full px-3 py-3 sm:px-4">{nameColumnLabel}</th>
+              <th scope="col" className="hidden whitespace-nowrap px-3 py-3 sm:table-cell xl:hidden 2xl:table-cell sm:px-4">สถานะ</th>
+              <th scope="col" className="whitespace-nowrap px-3 py-3 text-right sm:px-4">ยอดวิว</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#e6ebef] text-sm dark:divide-[#1c3142]">
@@ -692,19 +692,19 @@ function VideoViewsAnalytics({
                 key={video.id}
                 className="transition-colors hover:bg-[#f6f8fa] dark:hover:bg-[#112331]"
               >
-                <td className="px-4 py-3 text-xs font-bold tabular-nums text-[#6c8ea2]">
+                <td className="whitespace-nowrap px-3 py-3 text-xs font-bold tabular-nums text-[#6c8ea2] sm:px-4">
                   {count === null ? "—" : `#${index + 1}`}
                 </td>
-                <td className="px-4 py-3">
+                <td className="min-w-0 px-3 py-3 sm:px-4">
                   <div
                     className="line-clamp-2 text-xs font-semibold text-[#003049] dark:text-white sm:text-sm"
                     title={video.title}
                   >
                     {video.title}
                   </div>
-                  <div className="mt-1 sm:hidden">
+                  <div className="mt-1 sm:hidden xl:block 2xl:hidden">
                     <span
-                      className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                      className={`inline-flex whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                         video.isPublished
                           ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
                           : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
@@ -714,7 +714,7 @@ function VideoViewsAnalytics({
                     </span>
                   </div>
                 </td>
-                <td className="hidden whitespace-nowrap px-4 py-3 sm:table-cell">
+                <td className="hidden whitespace-nowrap px-3 py-3 sm:table-cell xl:hidden 2xl:table-cell sm:px-4">
                   <span
                     className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                       video.isPublished
@@ -725,7 +725,7 @@ function VideoViewsAnalytics({
                     {video.isPublished ? "เผยแพร่แล้ว" : "ฉบับร่าง"}
                   </span>
                 </td>
-                <td className="whitespace-nowrap px-4 py-3 text-right text-xs font-bold tabular-nums text-[#003049] dark:text-[#fcbf49] sm:text-sm">
+                <td className="whitespace-nowrap px-3 py-3 text-right text-xs font-bold tabular-nums text-[#003049] dark:text-[#fcbf49] sm:px-4 sm:text-sm">
                   {count?.toLocaleString("th-TH") ?? (
                     <span
                       className="font-medium text-[#6c8ea2] dark:text-[#9fb7c5]"
