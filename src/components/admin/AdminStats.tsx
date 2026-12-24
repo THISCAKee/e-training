@@ -595,12 +595,24 @@ function parsePodcastViewCount(value: string | null): bigint | null {
   }
 }
 
-export function PodcastAnalytics({
+function VideoViewsAnalytics({
   videos,
   counts,
+  eyebrow,
+  title,
+  listId,
+  tableAriaLabel,
+  nameColumnLabel,
+  emptyLabel,
 }: {
   videos: PodcastViewStat[];
-  counts?: AdminStatsResponse["counts"]["podcasts"];
+  counts?: { total: number; published: number };
+  eyebrow: string;
+  title: string;
+  listId: string;
+  tableAriaLabel: string;
+  nameColumnLabel: string;
+  emptyLabel: string;
 }) {
   const [showAllVideos, setShowAllVideos] = useState(false);
 
@@ -609,17 +621,17 @@ export function PodcastAnalytics({
       <section className={`${panelClass} flex h-full flex-col overflow-hidden`}>
         <div className="border-b border-[#e6ebef] p-5 dark:border-[#1c3142]">
           <p className="text-[11px] font-bold uppercase tracking-wider text-[#b35900] dark:text-[#fcbf49]">
-            PODCAST VIEWS
+            {eyebrow}
           </p>
           <h2 className="mt-0.5 text-base font-bold text-[#003049] dark:text-white">
-            อันดับยอดรับชมพอดแคสต์
+            {title}
           </h2>
           <p className="mt-0.5 text-xs text-[#6c8ea2] dark:text-[#9fb7c5]">
             ทั้งหมด {formatNumber(counts?.total ?? 0)} · เผยแพร่แล้ว {formatNumber(counts?.published ?? 0)} · ยอดชมไม่พบข้อมูล
           </p>
         </div>
         <div className="p-5">
-          <EmptyPanel label="ยังไม่มีวิดีโอพอดแคสต์" />
+          <EmptyPanel label={emptyLabel} />
         </div>
       </section>
     );
@@ -635,10 +647,10 @@ export function PodcastAnalytics({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e6ebef] p-5 dark:border-[#1c3142]">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-wider text-[#b35900] dark:text-[#fcbf49]">
-            PODCAST VIEWS
+            {eyebrow}
           </p>
           <h2 className="mt-0.5 text-base font-bold text-[#003049] dark:text-white">
-            อันดับยอดรับชมพอดแคสต์
+            {title}
           </h2>
           <p className="mt-0.5 text-xs text-[#6c8ea2] dark:text-[#9fb7c5]">
             ทั้งหมด {formatNumber(counts?.total ?? videos.length)} · เผยแพร่แล้ว{" "}
@@ -652,7 +664,7 @@ export function PodcastAnalytics({
           <button
             type="button"
             aria-expanded={showAllVideos}
-            aria-controls="podcast-view-ranking-list"
+            aria-controls={listId}
             onClick={() => setShowAllVideos((showingAll) => !showingAll)}
             className="rounded-lg bg-[#f2f6f8] px-3 py-1.5 text-xs font-semibold text-[#003049] transition-colors hover:bg-[#e3ecf1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f77f00] dark:bg-[#132635] dark:text-slate-200 dark:hover:bg-[#1a3244]"
           >
@@ -662,14 +674,14 @@ export function PodcastAnalytics({
       </div>
 
       <div
-        id="podcast-view-ranking-list"
+        id={listId}
         className={`flex-1 overflow-x-auto ${showAllVideos ? "max-h-[32rem] overflow-y-auto" : ""}`}
       >
-        <table className="w-full border-collapse text-left" aria-label="ยอดชมพอดแคสต์ แยกตามวิดีโอ">
+        <table className="w-full border-collapse text-left" aria-label={tableAriaLabel}>
           <thead>
             <tr className="border-b border-[#e6ebef] bg-[#f6f8fa] text-[11px] font-semibold uppercase tracking-wider text-[#6c8ea2] dark:border-[#1c3142] dark:bg-[#112331] dark:text-[#9fb7c5]">
               <th scope="col" className="w-14 px-4 py-3">อันดับ</th>
-              <th scope="col" className="px-4 py-3">ชื่อ Podcast</th>
+              <th scope="col" className="px-4 py-3">{nameColumnLabel}</th>
               <th scope="col" className="hidden px-4 py-3 sm:table-cell">สถานะ</th>
               <th scope="col" className="px-4 py-3 text-right">ยอดวิว</th>
             </tr>
@@ -729,6 +741,48 @@ export function PodcastAnalytics({
         </table>
       </div>
     </section>
+  );
+}
+
+export function PodcastAnalytics({
+  videos,
+  counts,
+}: {
+  videos: PodcastViewStat[];
+  counts?: AdminStatsResponse["counts"]["podcasts"];
+}) {
+  return (
+    <VideoViewsAnalytics
+      videos={videos}
+      counts={counts}
+      eyebrow="PODCAST VIEWS"
+      title="อันดับยอดรับชมพอดแคสต์"
+      listId="podcast-view-ranking-list"
+      tableAriaLabel="ยอดชมพอดแคสต์ แยกตามวิดีโอ"
+      nameColumnLabel="ชื่อ Podcast"
+      emptyLabel="ยังไม่มีวิดีโอพอดแคสต์"
+    />
+  );
+}
+
+export function LibraryTalkAnalytics({
+  videos,
+  counts,
+}: {
+  videos: PodcastViewStat[];
+  counts?: AdminStatsResponse["counts"]["libraryTalks"];
+}) {
+  return (
+    <VideoViewsAnalytics
+      videos={videos}
+      counts={counts}
+      eyebrow="LIBRARY TALK VIEWS"
+      title="อันดับยอดรับชม MSU Library Talk"
+      listId="library-talk-view-ranking-list"
+      tableAriaLabel="ยอดชม MSU Library Talk แยกตามวิดีโอ"
+      nameColumnLabel="ชื่อรายการ MSU Library Talk"
+      emptyLabel="ยังไม่มีวิดีโอ MSU Library Talk"
+    />
   );
 }
 
@@ -1112,17 +1166,27 @@ export default function AdminStats({
         <CourseRankingSection courses={stats.analytics.courseEnrollmentStats} />
       </div>
 
-      {/* Analytics Row 3: PodcastAnalytics (7 cols, ADMIN only) + Recent Courses (5 cols / 12 cols) */}
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        {isSystemAdmin && (
-          <div className="min-w-0 xl:col-span-7">
+      {/* Analytics Row 3: Video Views — Podcast + MSU Library Talk (ADMIN only) */}
+      {isSystemAdmin && (
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+          <div className="min-w-0 xl:col-span-6">
             <PodcastAnalytics
               videos={stats.analytics.podcastViews ?? []}
               counts={counts.podcasts}
             />
           </div>
-        )}
-        <div className={isSystemAdmin ? "min-w-0 xl:col-span-5" : "min-w-0 xl:col-span-12"}>
+          <div className="min-w-0 xl:col-span-6">
+            <LibraryTalkAnalytics
+              videos={stats.analytics.libraryTalkViews ?? []}
+              counts={counts.libraryTalks}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Analytics Row 4: Recent Courses */}
+      <div className="grid grid-cols-1 gap-5">
+        <div className="min-w-0">
           <RecentPanel
             eyebrow="RECENT ACTIVITY"
             title="หลักสูตรที่เพิ่มล่าสุด"

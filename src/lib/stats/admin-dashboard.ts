@@ -52,6 +52,10 @@ export type AdminStatsResponse = {
       total: number;
       published: number;
     };
+    libraryTalks?: {
+      total: number;
+      published: number;
+    };
   };
   analytics: {
     monthlyRegistrations?: { month: string; count: number }[];
@@ -60,6 +64,12 @@ export type AdminStatsResponse = {
     certificateStats: AdminStatsGroup[];
     courseEnrollmentStats: CourseEnrollmentStat[];
     podcastViews?: Array<{
+      id: number;
+      title: string;
+      isPublished: boolean;
+      viewCount: string | null;
+    }>;
+    libraryTalkViews?: Array<{
       id: number;
       title: string;
       isPublished: boolean;

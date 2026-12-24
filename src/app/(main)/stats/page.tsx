@@ -4,9 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import {
+  ArrowRight,
   BookOpen,
   ChevronLeft,
   ChevronRight,
+  Eye,
+  Mic,
   Plus,
   RefreshCw,
   Trophy,
@@ -24,8 +27,17 @@ type CourseEnrollmentStat = {
   };
 };
 
+type LibraryTalkViewStat = {
+  id: number;
+  title: string;
+  youtubeVideoId: string;
+  category: string | null;
+  viewCount: string | null;
+};
+
 type Stats = {
   courseEnrollmentStats: CourseEnrollmentStat[];
+  libraryTalkStats?: LibraryTalkViewStat[];
 };
 
 const rankStyles = [
@@ -536,6 +548,146 @@ export default function PublicStatsPage() {
             <CourseCarouselEmptyState />
           </section>
         )}
+
+        {/* MSU Library Talk View Statistics */}
+        <section
+          aria-labelledby="library-talk-stats-heading"
+          className="mt-14 border-t border-[#e6ebef] pt-12"
+        >
+          {(() => {
+            const libraryTalks = stats.libraryTalkStats ?? [];
+            const parsedTalks = libraryTalks.map((talk) => ({
+              ...talk,
+              parsedViews:
+                talk.viewCount && /^\d+$/.test(talk.viewCount)
+                  ? BigInt(talk.viewCount)
+                  : null,
+            }));
+            const totalTalkViews = parsedTalks.reduce(
+              (sum, talk) => sum + (talk.parsedViews ?? BigInt(0)),
+              BigInt(0),
+            );
+            const hasAnyViews = parsedTalks.some((talk) => talk.parsedViews !== null);
+
+            return (
+              <>
+                <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#b35900]">
+                      MSU LIBRARY TALK
+                    </p>
+                    <h2
+                      id="library-talk-stats-heading"
+                      className="mt-1 text-2xl font-bold tracking-tight text-[#003049]"
+                    >
+                      สถิติการเข้าชม MSU Library Talk
+                    </h2>
+                    <p className="mt-1 text-sm text-[#718895]">
+                      ยอดรับชมวิดีโอเสวนาและแลกเปลี่ยนเรียนรู้จากสำนักวิทยบริการ มมส.
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex items-center gap-3 rounded-2xl border border-[#e6ebef] bg-white px-4 py-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#fff4e4] text-[#b35900]">
+                        <Eye aria-hidden="true" size={18} />
+                      </span>
+                      <div>
+                        <p className="text-xs font-medium text-[#718895]">ยอดเข้าชมรวม</p>
+                        <p className="text-lg font-bold tracking-tight text-[#003049] tabular-nums">
+                          {hasAnyViews ? totalTalkViews.toLocaleString("th-TH") : "—"}
+                          {hasAnyViews && (
+                            <span className="ml-1 text-xs font-normal text-[#718895]">
+                              ครั้ง
+                            </span>
+                          )}
+                        </p>
+                      </div>
+                    </div>
+
+                    <Link
+                      href="/library-talk"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#003049] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#174d66]"
+                    >
+                      <span>ดูรายการทั้งหมด</span>
+                      <ArrowRight size={15} aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+
+                {parsedTalks.length > 0 ? (
+                  <div className="overflow-hidden rounded-2xl border border-[#e6ebef] bg-white">
+                    <div className="overflow-x-auto">
+                      <table
+                        className="w-full border-collapse text-left"
+                        aria-label="สถิติการเข้าชม MSU Library Talk"
+                      >
+                        <thead>
+                          <tr className="border-b border-[#e6ebef] bg-[#f6f8fa] text-xs font-semibold uppercase tracking-wider text-[#66788a]">
+                            <th scope="col" className="w-16 px-5 py-3.5">อันดับ</th>
+                            <th scope="col" className="px-5 py-3.5">ชื่อรายการ</th>
+                            <th scope="col" className="hidden px-5 py-3.5 sm:table-cell">หมวดหมู่</th>
+                            <th scope="col" className="px-5 py-3.5 text-right">ยอดเข้าชม</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#e6ebef] text-sm">
+                          {parsedTalks.map((talk, index) => (
+                            <tr
+                              key={talk.id}
+                              className="transition-colors hover:bg-[#f6f8fa]"
+                            >
+                              <td className="px-5 py-4 text-xs font-bold tabular-nums text-[#66788a]">
+                                {talk.parsedViews === null ? "—" : `#${index + 1}`}
+                              </td>
+                              <td className="px-5 py-4">
+                                <Link
+                                  href="/library-talk"
+                                  className="group flex items-center gap-3.5"
+                                >
+                                  <div className="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-[#003049]">
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                    <img
+                                      src={`https://i.ytimg.com/vi/${talk.youtubeVideoId}/hqdefault.jpg`}
+                                      alt={talk.title}
+                                      className="h-full w-full object-cover"
+                                    />
+                                  </div>
+                                  <span className="line-clamp-2 font-semibold text-[#003049] group-hover:text-[#b35900]">
+                                    {talk.title}
+                                  </span>
+                                </Link>
+                              </td>
+                              <td className="hidden whitespace-nowrap px-5 py-4 text-xs text-[#66788a] sm:table-cell">
+                                {talk.category || "ทั่วไป"}
+                              </td>
+                              <td className="whitespace-nowrap px-5 py-4 text-right font-bold tabular-nums text-[#003049]">
+                                {talk.parsedViews !== null
+                                  ? `${talk.parsedViews.toLocaleString("th-TH")} ครั้ง`
+                                  : "ไม่พบข้อมูล"}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="rounded-2xl border border-[#e6ebef] bg-white p-10 text-center">
+                    <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#fff4e4] text-[#b35900]">
+                      <Mic size={20} aria-hidden="true" />
+                    </span>
+                    <p className="mt-4 font-semibold text-[#003049]">
+                      ยังไม่มีข้อมูลสถิติ MSU Library Talk
+                    </p>
+                    <p className="mt-1 text-sm text-[#718895]">
+                      เมื่อมีการเผยแพร่วิดีโอในช่องทาง MSU Library Talk ยอดเข้าชมจะแสดงที่นี่โดยอัตโนมัติ
+                    </p>
+                  </div>
+                )}
+              </>
+            );
+          })()}
+        </section>
       </div>
     </main>
   );

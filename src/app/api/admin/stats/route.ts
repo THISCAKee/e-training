@@ -142,7 +142,13 @@ export async function GET() {
         }),
         isAdmin
           ? prisma.podcast.findMany({
-              select: { id: true, title: true, youtubeVideoId: true, isPublished: true },
+              select: {
+                id: true,
+                title: true,
+                youtubeVideoId: true,
+                isPublished: true,
+                channel: true,
+              },
               orderBy: [{ order: "asc" }, { id: "desc" }],
             })
           : Promise.resolve(undefined),
@@ -271,30 +277,66 @@ export async function GET() {
     }
 
     if (isAdmin && podcastGroups && podcastVideos && podcastStatsByVideoId) {
+      const sortByViewCount = <
+        T extends { id: number; viewCount: string | null },
+      >(
+        items: T[],
+      ) =>
+        items.sort((left, right) => {
+          const leftCount =
+            left.viewCount !== null && /^\d+$/.test(left.viewCount)
+              ? BigInt(left.viewCount)
+              : null;
+          const rightCount =
+            right.viewCount !== null && /^\d+$/.test(right.viewCount)
+              ? BigInt(right.viewCount)
+              : null;
+          if (leftCount === null)
+            return rightCount === null ? left.id - right.id : 1;
+          if (rightCount === null) return -1;
+          return leftCount === rightCount
+            ? left.id - right.id
+            : leftCount > rightCount
+              ? -1
+              : 1;
+        });
+
+      const podcastChannelVideos = podcastVideos.filter(
+        (item) => item.channel !== "LIBRARY_TALK",
+      );
+      const libraryTalkChannelVideos = podcastVideos.filter(
+        (item) => item.channel === "LIBRARY_TALK",
+      );
+
       counts.podcasts = {
-        total: podcastGroups.reduce((sum, group) => sum + group._count._all, 0),
-        published:
-          podcastGroups.find((group) => group.isPublished)?._count._all ?? 0,
+        total: podcastChannelVideos.length,
+        published: podcastChannelVideos.filter((item) => item.isPublished).length,
+      };
+      counts.libraryTalks = {
+        total: libraryTalkChannelVideos.length,
+        published: libraryTalkChannelVideos.filter((item) => item.isPublished)
+          .length,
       };
 
-      analytics.podcastViews = podcastVideos
-        .map((podcast) => ({
+      analytics.podcastViews = sortByViewCount(
+        podcastChannelVideos.map((podcast) => ({
           id: podcast.id,
           title: podcast.title,
           isPublished: podcast.isPublished,
-          viewCount: podcastStatsByVideoId[podcast.youtubeVideoId]?.viewCount ?? null,
-        }))
-        .sort((left, right) => {
-          const leftCount = left.viewCount !== null && /^\d+$/.test(left.viewCount)
-            ? BigInt(left.viewCount)
-            : null;
-          const rightCount = right.viewCount !== null && /^\d+$/.test(right.viewCount)
-            ? BigInt(right.viewCount)
-            : null;
-          if (leftCount === null) return rightCount === null ? left.id - right.id : 1;
-          if (rightCount === null) return -1;
-          return leftCount === rightCount ? left.id - right.id : leftCount > rightCount ? -1 : 1;
-        });
+          viewCount:
+            podcastStatsByVideoId[podcast.youtubeVideoId]?.viewCount ?? null,
+        })),
+      );
+
+      analytics.libraryTalkViews = sortByViewCount(
+        libraryTalkChannelVideos.map((talk) => ({
+          id: talk.id,
+          title: talk.title,
+          isPublished: talk.isPublished,
+          viewCount:
+            podcastStatsByVideoId[talk.youtubeVideoId]?.viewCount ?? null,
+        })),
+      );
     }
 
     const response: AdminStatsResponse = {
