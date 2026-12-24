@@ -69,10 +69,30 @@ const msuAccountLookup: MsuAccountLookup = {
     prisma.user.findUnique({ where: { studentId }, select: msuUserSelect }),
 };
 
+function getAuthBasePath(): string {
+  const configured = process.env.NEXT_PUBLIC_BASE_PATH?.replace(/\/+$/, "");
+  if (configured) return configured;
+
+  const nextAuthUrl = process.env.NEXTAUTH_URL;
+  if (nextAuthUrl) {
+    try {
+      const pathname = new URL(nextAuthUrl).pathname.replace(/\/+$/, "");
+      if (pathname && pathname !== "/") {
+        return pathname.replace(/\/api\/auth$/, "");
+      }
+    } catch {
+      // Ignore malformed NEXTAUTH_URL
+    }
+  }
+  return "";
+}
+
+const authBasePath = getAuthBasePath();
+
 // เราจะรวม Config ทั้งหมดไว้ที่นี่
 export const authOptions: NextAuthOptions = {
   pages: {
-    signIn: "/login",
+    signIn: `${authBasePath}/login`,
   },
   session: { strategy: "jwt" },
   providers: [
@@ -140,7 +160,7 @@ export const authOptions: NextAuthOptions = {
           prisma.user.update({ where: { id }, data, select: msuUserSelect }),
       });
 
-      return result.ok || `/login?error=${result.error}`;
+      return result.ok || `${authBasePath}/login?error=${result.error}`;
     },
     async jwt({ token, user, account, trigger }) {
       // Google ส่ง user เป็นโปรไฟล์ของ Google จึงต้องดึง user ในระบบที่ signIn สร้างหรือจับคู่ไว้
