@@ -3,9 +3,8 @@ import type { Course } from "@/data/courses";
 import type { HeroSlideItem, HeroStats } from "@/components/HeroCarousel";
 import HomeInteractiveShell from "@/components/home/HomeInteractiveShell";
 import type { HomeCategoryItem } from "@/components/home/FeaturedCoursesSection";
-import PodcastHighlights, {
-  type PodcastHighlightItem,
-} from "@/components/home/PodcastHighlights";
+import type { PodcastHighlightItem } from "@/components/home/PodcastHighlights";
+import MediaShowcase from "@/components/home/MediaShowcase";
 import CertificateSteps from "@/components/home/CertificateSteps";
 
 export const dynamic = "force-dynamic";
@@ -17,6 +16,8 @@ type HomePageData = {
   stats: HeroStats;
   podcastCount: number;
   podcasts: PodcastHighlightItem[];
+  libraryTalkCount: number;
+  libraryTalks: PodcastHighlightItem[];
 };
 
 async function getHomePageData(): Promise<HomePageData> {
@@ -30,6 +31,8 @@ async function getHomePageData(): Promise<HomePageData> {
       certificateCount,
       podcastCount,
       podcasts,
+      libraryTalkCount,
+      libraryTalks,
     ] = await Promise.all([
       prisma.heroSlide.findMany({
         where: { isActive: true },
@@ -76,6 +79,21 @@ async function getHomePageData(): Promise<HomePageData> {
           category: true,
         },
       }),
+      prisma.podcast.count({
+        where: { isPublished: true, channel: "LIBRARY_TALK" },
+      }),
+      prisma.podcast.findMany({
+        where: { isPublished: true, channel: "LIBRARY_TALK" },
+        orderBy: [{ order: "asc" }, { id: "desc" }],
+        take: 3,
+        select: {
+          id: true,
+          title: true,
+          description: true,
+          youtubeVideoId: true,
+          category: true,
+        },
+      }),
     ]);
 
     const categories: HomeCategoryItem[] = rawCategories.map((cat) => ({
@@ -95,6 +113,8 @@ async function getHomePageData(): Promise<HomePageData> {
       },
       podcastCount,
       podcasts,
+      libraryTalkCount,
+      libraryTalks,
     };
   } catch (error) {
     console.error("Failed to load homepage data:", error);
@@ -109,24 +129,40 @@ async function getHomePageData(): Promise<HomePageData> {
       },
       podcastCount: 0,
       podcasts: [],
+      libraryTalkCount: 0,
+      libraryTalks: [],
     };
   }
 }
 
 export default async function HomePage() {
-  const { slides, courses, categories, stats, podcastCount, podcasts } =
-    await getHomePageData();
+  const {
+    slides,
+    courses,
+    categories,
+    stats,
+    podcastCount,
+    podcasts,
+    libraryTalkCount,
+    libraryTalks,
+  } = await getHomePageData();
 
   return (
-    <div className="bg-slate-50 text-slate-900">
+    <div className="bg-[#f5f5f7] text-[#1d1d1f]">
       <HomeInteractiveShell
         slides={slides}
         stats={stats}
         podcastCount={podcastCount}
+        libraryTalkCount={libraryTalkCount}
         courses={courses}
         categories={categories}
       />
-      <PodcastHighlights podcasts={podcasts} />
+      <MediaShowcase
+        libraryTalks={libraryTalks}
+        libraryTalkCount={libraryTalkCount}
+        podcasts={podcasts}
+        podcastCount={podcastCount}
+      />
       <CertificateSteps />
     </div>
   );

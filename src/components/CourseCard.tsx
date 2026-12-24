@@ -32,58 +32,60 @@ export default function CourseCard({ course }: CourseCardProps) {
   const durationLabel = formatTotalDuration(course.lessons);
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[16px] border border-slate-200/80 bg-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400/70 hover:shadow-md">
+    <article className="group flex h-full flex-col overflow-hidden rounded-[20px] bg-white shadow-[2px_4px_12px_rgba(0,0,0,0.06)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.015] hover:shadow-[4px_12px_28px_rgba(0,0,0,0.1)]">
       <Link
         href={`/courses/${course.id}`}
-        className="flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+        className="flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066cc]"
       >
-        <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-100 bg-slate-100">
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#f5f5f7]">
           <Image
             src={imageUrl}
             alt={course.title}
             width={640}
             height={400}
             unoptimized
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
           {course.category?.name && (
-            <span className="absolute top-3 left-3 inline-flex items-center rounded-full border border-white/60 bg-white/90 px-3 py-1 text-xs font-semibold text-slate-900 backdrop-blur-sm">
+            <span className="absolute top-3 left-3 inline-flex items-center rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#1d1d1f] shadow-2xs backdrop-blur-md">
               {course.category.name}
             </span>
           )}
         </div>
 
-        <div className="flex flex-1 flex-col p-5">
+        <div className="flex flex-1 flex-col p-6">
           {(lessonCount > 0 || durationLabel) && (
-            <div className="mb-2.5 flex flex-wrap items-center gap-3 text-xs font-medium text-slate-500">
+            <div className="mb-2 flex flex-wrap items-center gap-3 text-xs font-medium text-[#6e6e73]">
               {lessonCount > 0 && (
                 <span className="inline-flex items-center gap-1">
-                  <BookOpen size={13} className="text-amber-600" aria-hidden="true" />
+                  <BookOpen size={13} aria-hidden="true" />
                   {lessonCount} บทเรียน
                 </span>
               )}
               {durationLabel && (
                 <span className="inline-flex items-center gap-1">
-                  <Clock size={13} className="text-amber-600" aria-hidden="true" />
+                  <Clock size={13} aria-hidden="true" />
                   {durationLabel}
                 </span>
               )}
             </div>
           )}
 
-          <h3 className="line-clamp-2 text-base font-semibold leading-snug text-slate-900 transition-colors group-hover:text-amber-700 sm:text-[17px]">
+          <h3 className="line-clamp-2 text-lg font-semibold leading-snug tracking-[-0.015em] text-[#1d1d1f]">
             {course.title}
           </h3>
 
-          <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-slate-600">
+          <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-[#6e6e73]">
             {course.description}
           </p>
 
-          <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3.5 text-sm font-semibold text-slate-900">
-            <span>เข้าเรียนหลักสูตร</span>
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 text-slate-700 transition-colors duration-200 group-hover:bg-amber-500 group-hover:text-white">
-              <ArrowRight size={14} aria-hidden="true" />
-            </span>
+          <div className="mt-5 flex items-center justify-between pt-1 text-sm font-medium text-[#0066cc]">
+            <span className="group-hover:underline">เข้าเรียนหลักสูตร</span>
+            <ArrowRight
+              size={15}
+              className="transition-transform duration-200 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
           </div>
         </div>
       </Link>

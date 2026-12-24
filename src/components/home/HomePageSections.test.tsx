@@ -5,6 +5,8 @@ import HomeModes from "@/components/HomeModes";
 import CourseCard from "@/components/CourseCard";
 import FeaturedCoursesSection from "./FeaturedCoursesSection";
 import PodcastHighlights from "./PodcastHighlights";
+import MediaShowcase from "./MediaShowcase";
+import PortalTopBar from "./PortalTopBar";
 import CertificateSteps from "./CertificateSteps";
 
 const sampleCourses = [
@@ -71,16 +73,17 @@ describe("Homepage redesigned sections", () => {
     expect(html).not.toContain('role="tablist"');
   });
 
-  it("renders HomeModes 4-card Bento Grid", () => {
+  it("renders HomeModes 4-pillar hub", () => {
     const html = renderToStaticMarkup(
-      <HomeModes courseCount={12} podcastCount={8} />
+      <HomeModes courseCount={12} podcastCount={8} libraryTalkCount={5} />
     );
 
-    expect(html).toContain("คอร์สอบรม E-Training");
-    expect(html).toContain("Podcast");
-    expect(html).toContain("MSU E-Learning");
+    expect(html).toContain("คอร์ส AI-Training");
     expect(html).toContain("MSU Library Talk");
+    expect(html).toContain("Void Podcast");
+    expect(html).toContain("E-Learning");
     expect(html).toContain("8 ตอน");
+    expect(html).toContain("5 ตอน");
   });
 
   it("renders CourseCard with category badge, lesson count, and formatted duration", () => {
@@ -126,13 +129,60 @@ describe("Homepage redesigned sections", () => {
         ]}
       />
     );
+    const mediaHtml = renderToStaticMarkup(
+      <MediaShowcase
+        libraryTalks={[
+          {
+            id: 9,
+            title: "MSU Library Talk EP.1",
+            description: "เวทีเสวนาห้องสมุด",
+            youtubeVideoId: "abcdefghijk",
+            category: "Talk",
+          },
+        ]}
+        libraryTalkCount={1}
+        podcasts={[
+          {
+            id: 7,
+            title: "AI กับการเรียนรู้ยุคใหม่",
+            description: "แนวทางการประยุกต์ใช้ในมหาวิทยาลัย",
+            youtubeVideoId: "dQw4w9WgXcQ",
+            category: "AI Talk",
+          },
+        ]}
+        podcastCount={1}
+      />
+    );
     const stepsHtml = renderToStaticMarkup(<CertificateSteps />);
 
     expect(podcastHtml).toContain("AI กับการเรียนรู้ยุคใหม่");
     expect(podcastHtml).toContain("AI Talk");
+    expect(mediaHtml).toContain("MSU Library Talk EP.1");
+    expect(mediaHtml).toContain("Void Podcast");
+    expect(mediaHtml).toContain("เข้าสู่ระบบ E-Learning");
     expect(stepsHtml).toContain("ขั้นตอนการใช้งาน");
     expect(stepsHtml).toContain("ลงทะเบียนเรียน");
     expect(stepsHtml).toContain("เรียนและทำแบบทดสอบ");
     expect(stepsHtml).toContain("รับเกียรติบัตรดิจิทัล");
+  });
+
+  it("renders compact PortalTopBar with hero heading and optional announcement without stats or search", () => {
+    const html = renderToStaticMarkup(
+      <PortalTopBar
+        slides={[
+          {
+            id: 1,
+            title: "ประกาศเปิดคอร์ส AI รุ่นใหม่",
+            subtitle: "ลงทะเบียนได้แล้ววันนี้",
+            imageUrl: "/bg-hero.jpg",
+            linkUrl: "/courses",
+          },
+        ]}
+      />
+    );
+
+    expect(html).toContain("Smartlearning");
+    expect(html).toContain("ประกาศเปิดคอร์ส AI รุ่นใหม่");
+    expect(html).not.toContain('role="search"');
   });
 });

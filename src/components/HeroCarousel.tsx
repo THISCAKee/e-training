@@ -178,24 +178,43 @@ export default function HeroCarousel({
               </div>
             </form>
 
-            {/* Primary & Secondary Links */}
-            <div className="mt-5 flex flex-wrap items-center gap-4 text-sm">
-              <Link
-                href={activeSlide.linkUrl || "/courses"}
-                className="inline-flex items-center gap-1.5 font-semibold text-amber-300 transition-colors hover:text-amber-200"
+            {/* Quick Jump to 4 Core Pillars */}
+            <div className="mt-5 flex flex-wrap items-center gap-2 text-xs font-medium">
+              <a
+                href="#featured-courses"
+                className="rounded-full border border-amber-400/40 bg-amber-500/15 px-3 py-1.5 text-amber-200 transition-colors hover:bg-amber-500/25"
               >
-                <span>ดูรายละเอียดสไลด์นี้</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-              <span aria-hidden="true" className="text-white/25">
-                |
-              </span>
+                คอร์ส AI-Training
+              </a>
               <Link
-                href="/courses"
-                className="font-medium text-slate-200 transition-colors hover:text-white"
+                href="/library-talk"
+                className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-slate-100 transition-colors hover:border-amber-400/50 hover:text-amber-200"
               >
-                สำรวจหลักสูตรทั้งหมด
+                MSU Library Talk
               </Link>
+              <Link
+                href="/podcasts"
+                className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-slate-100 transition-colors hover:border-amber-400/50 hover:text-amber-200"
+              >
+                Void Podcast
+              </Link>
+              <a
+                href="http://202.28.34.38/elearning/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-slate-100 transition-colors hover:border-amber-400/50 hover:text-amber-200"
+              >
+                E-Learning
+              </a>
+              {activeSlide.linkUrl && activeSlide.linkUrl !== "/courses" && (
+                <Link
+                  href={activeSlide.linkUrl}
+                  className="inline-flex items-center gap-1 px-2 py-1.5 font-semibold text-amber-300 transition-colors hover:text-amber-200"
+                >
+                  <span>ดูรายละเอียดสไลด์</span>
+                  <ArrowRight size={13} aria-hidden="true" />
+                </Link>
+              )}
             </div>
           </div>
 

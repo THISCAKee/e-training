@@ -54,43 +54,41 @@ export default function FeaturedCoursesSection({
     <section
       id="featured-courses"
       aria-labelledby="featured-courses-heading"
-      className="scroll-mt-24 bg-white py-16 sm:py-20"
+      className="scroll-mt-24 bg-[#f5f5f7] py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h2
               id="featured-courses-heading"
-              className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+              className="text-2xl font-semibold tracking-[-0.02em] text-[#1d1d1f] sm:text-3xl"
             >
-              หลักสูตรแนะนำและมาใหม่
+              คอร์ส AI-Training.{" "}
+              <span className="text-[#6e6e73]">หลักสูตรแนะนำและมาใหม่</span>
             </h2>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
-              กรองตามหมวดหมู่หรือค้นหาชื่อหลักสูตรที่ต้องการ เพื่อเริ่มต้นพัฒนาทักษะได้ทันที
-            </p>
           </div>
 
-          {/* Synchronized Inline Search */}
-          <div className="relative w-full lg:w-80">
+          {/* Clean Apple-Style Search Input */}
+          <div className="relative w-full lg:w-72">
             <Search
-              size={16}
-              className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-slate-400"
+              size={15}
+              className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#6e6e73]"
               aria-hidden="true"
             />
             <input
               type="search"
               value={searchQuery}
               onChange={(event) => onSearchChange(event.target.value)}
-              placeholder="กรองหลักสูตรในหน้านี้..."
+              placeholder="ค้นหาคอร์ส..."
               aria-label="กรองหลักสูตรในหน้านี้"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-9 pl-10 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-amber-500 focus:bg-white focus:outline-none"
+              className="w-full rounded-full bg-white py-2.5 pr-9 pl-10 text-sm text-[#1d1d1f] shadow-[0_2px_8px_rgba(0,0,0,0.05)] placeholder:text-[#86868b] focus:outline-2 focus:outline-[#0066cc]"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => onSearchChange("")}
                 aria-label="ล้างคำค้นหา"
-                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full p-1 text-[#6e6e73] hover:bg-[#f5f5f7]"
               >
                 <X size={14} />
               </button>
@@ -102,16 +100,17 @@ export default function FeaturedCoursesSection({
         <div
           role="group"
           aria-label="กรองหลักสูตรตามหมวดหมู่"
-          className="mt-7 flex flex-wrap items-center gap-2"
+          className="mt-6 flex flex-wrap items-center gap-2"
         >
           <button
             type="button"
             onClick={() => onSelectCategory("ALL")}
             aria-pressed={selectedCategory === "ALL"}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${selectedCategory === "ALL"
-                ? "bg-slate-900 text-white shadow-xs"
-                : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
-              }`}
+            className={`rounded-full px-4 py-2 text-xs font-medium transition-all sm:text-sm ${
+              selectedCategory === "ALL"
+                ? "bg-[#1d1d1f] text-white shadow-xs"
+                : "bg-white text-[#1d1d1f] shadow-[0_1px_4px_rgba(0,0,0,0.05)] hover:bg-[#e8e8ed]"
+            }`}
           >
             ทั้งหมด ({courses.length})
           </button>
@@ -124,16 +123,18 @@ export default function FeaturedCoursesSection({
                 type="button"
                 onClick={() => onSelectCategory(category.name)}
                 aria-pressed={isActive}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${isActive
-                    ? "bg-amber-500 text-slate-950 font-semibold shadow-xs"
-                    : "border border-slate-200 bg-white text-slate-600 hover:border-amber-300 hover:bg-amber-50/50 hover:text-slate-900"
-                  }`}
+                className={`rounded-full px-4 py-2 text-xs font-medium transition-all sm:text-sm ${
+                  isActive
+                    ? "bg-[#1d1d1f] text-white shadow-xs"
+                    : "bg-white text-[#1d1d1f] shadow-[0_1px_4px_rgba(0,0,0,0.05)] hover:bg-[#e8e8ed]"
+                }`}
               >
                 {category.name}
                 {category.courseCount > 0 && (
                   <span
-                    className={`ml-1.5 text-xs ${isActive ? "text-slate-900/80" : "text-slate-400"
-                      }`}
+                    className={`ml-1.5 text-xs ${
+                      isActive ? "text-white/75" : "text-[#6e6e73]"
+                    }`}
                   >
                     {category.courseCount}
                   </span>
@@ -151,13 +152,13 @@ export default function FeaturedCoursesSection({
             ))}
           </div>
         ) : (
-          <div className="mt-8 rounded-[20px] border border-slate-200 bg-slate-50 p-12 text-center">
-            <p className="text-base font-semibold text-slate-900">
+          <div className="mt-8 rounded-[20px] bg-white p-12 text-center shadow-[2px_4px_12px_rgba(0,0,0,0.05)]">
+            <p className="text-base font-semibold text-[#1d1d1f]">
               {isFiltering
                 ? "ไม่พบหลักสูตรที่ตรงกับเงื่อนไขการค้นหา"
                 : "ยังไม่มีหลักสูตรในขณะนี้"}
             </p>
-            <p className="mt-1.5 text-sm text-slate-600">
+            <p className="mt-1.5 text-sm text-[#6e6e73]">
               {isFiltering
                 ? "ลองเปลี่ยนคำค้นหาหรือเลือกดูหมวดหมู่ทั้งหมด"
                 : "โปรดติดตามหลักสูตรใหม่ได้เร็ว ๆ นี้"}
@@ -169,7 +170,7 @@ export default function FeaturedCoursesSection({
                   onSearchChange("");
                   onSelectCategory("ALL");
                 }}
-                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+                className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#1d1d1f] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-black"
               >
                 แสดงหลักสูตรทั้งหมด
               </button>
@@ -180,10 +181,10 @@ export default function FeaturedCoursesSection({
         <div className="mt-10 flex justify-center">
           <Link
             href="/courses"
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition-colors hover:border-slate-900 hover:bg-slate-900 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-6 py-3 text-sm font-medium text-[#1d1d1f] shadow-[0_2px_10px_rgba(0,0,0,0.06)] transition-all hover:bg-[#1d1d1f] hover:text-white"
           >
             <span>ดูหลักสูตรทั้งหมด</span>
-            <ArrowRight size={16} aria-hidden="true" />
+            <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
       </div>
