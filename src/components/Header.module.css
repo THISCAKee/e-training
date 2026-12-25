@@ -7,7 +7,7 @@
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   color: #0f172a;
-  font-family: var(--font-anuphan), sans-serif;
+  font-family: var(--font-mornamchi), sans-serif;
 }
 
 .inner {
@@ -378,7 +378,7 @@
   z-index: 70;
   display: flex;
   justify-content: flex-end;
-  font-family: var(--font-anuphan), sans-serif;
+  font-family: var(--font-mornamchi), sans-serif;
 }
 
 .drawerBackdrop {

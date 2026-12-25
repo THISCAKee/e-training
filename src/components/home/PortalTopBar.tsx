@@ -83,7 +83,7 @@ export default function PortalTopBar({ slides = [] }: PortalTopBarProps) {
           </span>
         </h1>
 
-        <p className="mt-4 max-w-2xl text-base font-medium leading-relaxed tracking-[-0.02em] text-[#6e6e73] sm:text-xl">
+        <p className="mt-4 max-w-none text-base font-medium leading-relaxed tracking-[-0.02em] text-[#6e6e73] sm:text-xl lg:whitespace-nowrap">
           ยกระดับการเรียนรู้ยุคดิจิทัล ครบทั้งคอร์ส AI-Training เสวนา และพอดแคสต์ในที่เดียว
         </p>
 

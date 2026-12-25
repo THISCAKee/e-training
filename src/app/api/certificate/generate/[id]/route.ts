@@ -116,6 +116,36 @@ export async function GET(
       console.error("Error reading signature3 file:", error);
     }
 
+    let mornamchiFontCss = "";
+    try {
+      const fontDir = join(process.cwd(), "src", "app", "fonts");
+      const light = readFileSync(join(fontDir, "Mornamchi-Light.woff2")).toString("base64");
+      const regular = readFileSync(join(fontDir, "Mornamchi-Regular.woff2")).toString("base64");
+      const bold = readFileSync(join(fontDir, "Mornamchi-Bold.woff2")).toString("base64");
+      mornamchiFontCss = `
+        @font-face {
+          font-family: 'Mornamchi';
+          src: url('data:font/woff2;base64,${light}') format('woff2');
+          font-weight: 300;
+          font-style: normal;
+        }
+        @font-face {
+          font-family: 'Mornamchi';
+          src: url('data:font/woff2;base64,${regular}') format('woff2');
+          font-weight: 400;
+          font-style: normal;
+        }
+        @font-face {
+          font-family: 'Mornamchi';
+          src: url('data:font/woff2;base64,${bold}') format('woff2');
+          font-weight: 700;
+          font-style: normal;
+        }
+      `;
+    } catch (error) {
+      console.error("Error reading Mornamchi font files:", error);
+    }
+
     // 2. สร้าง HTML สำหรับใบประกาศ (ขนาด A4 แนวนอน)
     const certificateHtml = `
       <html>
@@ -123,7 +153,7 @@ export async function GET(
           <meta charset="utf-8" />
           <script src="https://cdn.tailwindcss.com"></script>
           <style>
-            @import url('https://fonts.googleapis.com/css2?family=Anuphan:wght@400;700&display=swap');
+            ${mornamchiFontCss}
 
             /* ตั้งค่าขนาดหน้ากระดาษ A4 แนวนอน */
             @page {
@@ -132,7 +162,7 @@ export async function GET(
             }
 
             body {
-              font-family: 'Anuphan', sans-serif;
+              font-family: 'Mornamchi', sans-serif;
               margin: 0;
               padding: 0;
               background-color: #f3f4f6;
@@ -309,31 +339,28 @@ export async function GET(
               <div class="certificate-footer">
 
                 <div>
-                  ${
-                    signatureBase64
-                      ? `<img src="${signatureBase64}" class="signature-image" alt="Signature" />`
-                      : ""
-                  }
+                  ${signatureBase64
+        ? `<img src="${signatureBase64}" class="signature-image" alt="Signature" />`
+        : ""
+      }
                   <p class="certificate-signature">รองศาสตราจารย์ ดร.ภญ.จันทร์ทิพย์ กาญจนศิลป์<br>รองอธิการบดีฝ่ายวิชาการและนวัตกรรม<br>การเรียนรู้</p>
                   
                 </div>
 
                 <div class="center-signature">
-                  ${
-                    signature2Base64
-                      ? `<img src="${signature2Base64}" class="signature-image-2" alt="Signature 2" />`
-                      : ""
-                  }
+                  ${signature2Base64
+        ? `<img src="${signature2Base64}" class="signature-image-2" alt="Signature 2" />`
+        : ""
+      }
                   <p class="certificate-signature">รองศาสตราจารย์ ดร.ประยุกต์ ศรีวิไล<br>อธิการบดีมหาวิทยาลัยมหาสารคาม</p>
                   
                 </div>
 
                 <div>
-                  ${
-                    signature3Base64
-                      ? `<img src="${signature3Base64}" class="signature-image-3" alt="Signature 3" />`
-                      : ""
-                  }
+                  ${signature3Base64
+        ? `<img src="${signature3Base64}" class="signature-image-3" alt="Signature 3" />`
+        : ""
+      }
                   <p class="certificate-signature">รองศาสตราจารย์ ดร.รัตนโชติ เทียนมงคล<br>ผู้อำนวยการสำนักวิทยบริการ</p>
                  
                 </div>

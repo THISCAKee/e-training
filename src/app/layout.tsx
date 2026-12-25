@@ -1,28 +1,38 @@
 // src/app/layout.tsx
 
 import type { Metadata } from "next";
-// 1. นำเข้าฟอนต์ Anuphan
-import { Anuphan } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import AuthProvider from "@/components/AuthProvider";
 
-// 2. ตั้งค่าฟอนต์ พร้อมระบุ subset 'thai' และ 'latin'
-const anuphan = Anuphan({
-  subsets: ["thai", "latin"],
-  display: "swap", // ช่วยให้แสดงผลได้เร็วขึ้น
-  variable: "--font-anuphan", // ตั้งชื่อตัวแปร CSS (ถ้าต้องการใช้)
+const mornamchi = localFont({
+  src: [
+    {
+      path: "./fonts/Mornamchi-Light.woff2",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Mornamchi-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Mornamchi-Bold.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  display: "swap",
+  variable: "--font-mornamchi",
 });
 
 export const metadata: Metadata = {
   title: "MSU SMARTLEARNING",
   description: "เรียนรู้และพัฒนาทักษะยุคใหม่",
   icons: {
-    icon: "/logo_etraining.png", // <-- ใช้โลโก้ มมส.
-    // (หรือใช้ /logo_etraining.png ถ้าต้องการ)
-
-    // (Optional: สำหรับ Apple devices)
-    // apple: "/apple-icon.png",
+    icon: "/logo_etraining.png",
   },
 };
 
@@ -32,12 +42,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="th">
-      <body className={`${anuphan.className} flex flex-col min-h-screen`}>
+    <html lang="th" className={mornamchi.variable}>
+      <body className={`${mornamchi.className} flex flex-col min-h-screen`}>
         <AuthProvider>
-          {" "}
-          {/* 2. Wrap ด้วย AuthProvider */}
-          {/*<Header />*/}
           <main className="grow">{children}</main>
           <Footer />
         </AuthProvider>

@@ -5,7 +5,6 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
-  ExternalLink,
   Eye,
   ListVideo,
   Maximize2,
@@ -16,6 +15,7 @@ import {
   ThumbsUp,
   X,
 } from "lucide-react";
+import { FaYoutube } from "react-icons/fa";
 import type { PodcastEpisode } from "@/data/podcasts";
 
 const PAGE_SIZE = 12;
@@ -346,22 +346,15 @@ export default function PodcastLibrary({
                 <VideoStats episode={selected} />
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setPlayingId(selected.id)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#1d1d1f] px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-black"
-                  >
-                    <Play size={12} className="fill-current" aria-hidden="true" />
-                    <span>เล่นวิดีโอ</span>
-                  </button>
                   <a
                     href={watchUrl(selected.youtubeVideoId)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#f5f5f7] px-3.5 py-1.5 text-xs font-medium text-[#1d1d1f] transition-colors hover:bg-[#e8e8ed]"
+                    aria-label="เปิดบน YouTube"
+                    title="เปิดบน YouTube"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#f5f5f7] text-[#FF0000] transition-colors hover:bg-[#fee2e2]"
                   >
-                    <span>เปิดบน YouTube</span>
-                    <ExternalLink size={12} aria-hidden="true" />
+                    <FaYoutube size={19} aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -418,8 +411,8 @@ export default function PodcastLibrary({
                       onClick={() => selectEpisode(episode.id, false)}
                       aria-pressed={isSelected}
                       className={`group flex w-full items-start gap-3 px-4 py-3.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0066cc] ${isSelected
-                          ? "bg-[#f5f5f7]"
-                          : "bg-white hover:bg-[#fafafa]"
+                        ? "bg-[#f5f5f7]"
+                        : "bg-white hover:bg-[#fafafa]"
                         }`}
                     >
                       <span className="relative aspect-video w-28 shrink-0 overflow-hidden rounded-xl bg-[#1d1d1f]">
@@ -459,8 +452,8 @@ export default function PodcastLibrary({
                         </span>
                         <span
                           className={`mt-1 line-clamp-2 block break-words text-sm leading-snug ${isSelected
-                              ? "font-semibold text-[#1d1d1f]"
-                              : "font-medium text-[#1d1d1f] group-hover:text-[#0066cc]"
+                            ? "font-semibold text-[#1d1d1f]"
+                            : "font-medium text-[#1d1d1f] group-hover:text-[#0066cc]"
                             }`}
                         >
                           {episode.title}
@@ -512,8 +505,8 @@ export default function PodcastLibrary({
           <div
             ref={modalBoxRef}
             className={`flex flex-col overflow-hidden bg-[#0d1117] text-white shadow-[0_24px_80px_rgba(0,0,0,0.65)] ring-1 ring-white/15 transition-all duration-200 ${isFullscreen
-                ? "h-full w-full max-w-none rounded-none"
-                : "w-full max-w-5xl rounded-[24px]"
+              ? "h-full w-full max-w-none rounded-none"
+              : "w-full max-w-5xl rounded-[24px]"
               }`}
           >
             {/* Modal Top Bar */}
@@ -605,10 +598,11 @@ export default function PodcastLibrary({
                 href={watchUrl(playingEpisode.youtubeVideoId)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 font-medium text-white transition-colors hover:bg-white/20"
+                aria-label="เปิดบน YouTube"
+                title="เปิดบน YouTube"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-[#FF0000] transition-colors hover:bg-white/20"
               >
-                <span>เปิดบน YouTube</span>
-                <ExternalLink size={12} aria-hidden="true" />
+                <FaYoutube size={20} aria-hidden="true" />
               </a>
             </div>
           </div>
